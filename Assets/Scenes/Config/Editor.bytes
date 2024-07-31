@@ -20,8 +20,9 @@
   },
   {
     "FileServerUrl" : "192.168.0.222",
-    "GateServerIp"  : "987",
-    "Port"          : 0,
-    "ClassType"     : "Game.Config.ServerConfigProcessor+Config"
+    "FileServerPort" : 0,
+    "GateServerIp"   : "987",
+    "GeteServerPort" : 0,
+    "ClassType"      : "Game.Config.ServerConfigProcessor+Config"
   }
 ]

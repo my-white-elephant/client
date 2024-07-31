@@ -11,10 +11,13 @@ namespace Game.Config
         {
             [LabelText("文件服务器")]
             public string FileServerUrl = "192.168.0.222";
+            [LabelText("文件服务器端口")]
+            public int FileServerPort;
 
             [LabelText("Gate服务器")]
             public string GateServerIp = "";
-            public int Port;
+            [LabelText("Gate服务器端口")]
+            public int GeteServerPort;
         }
 
         public void OnConfigLoad(ConfigDataBase config)

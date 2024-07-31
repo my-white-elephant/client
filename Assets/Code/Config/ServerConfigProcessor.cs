@@ -9,9 +9,6 @@ namespace Game.Config
     {
         public class Config : ConfigDataBase
         {
-            [LabelText("是否联网")]
-            public bool IsNeedNet = false;
-
             [LabelText("文件服务器")]
             public string FileServerUrl = "192.168.0.222";
 
@@ -22,7 +19,7 @@ namespace Game.Config
 
         public void OnConfigLoad(ConfigDataBase config)
         {
-            
+
         }
     }
 }

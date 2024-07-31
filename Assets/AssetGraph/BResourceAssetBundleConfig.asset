@@ -20,7 +20,7 @@ MonoBehaviour:
     m_nodeInstance:
       m_className: BDFramework.Editor.AssetGraph.Node.CollectSpriteAtlas, BDFramework.Editor,
         Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_instanceData: B64|e30=
+      m_instanceData: B64|eyJJc09ubHlPbmVTaGFkZXJWYXJhaW50IjpmYWxzZX0=
     m_inputPoints:
     - id: 4bd99a94-2b91-4b23-b0e6-c04bf371d6ea
       label: '-'
@@ -29,7 +29,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints:
@@ -40,7 +40,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 141
-        y: 33.5
+        y: 33.7
         width: 10
         height: 23
   - m_name: "\u641C\u96C6shader\u53D8\u4F53"
@@ -59,7 +59,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints:
@@ -69,8 +69,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 147
-        y: 33.5
+        x: 148.44
+        y: 33.7
         width: 10
         height: 23
   - m_name: "[\u9897\u7C92\u5EA6]\u6D4B\u8BD5\u6A21\u578B\u5B50\u76EE\u5F55"
@@ -89,7 +89,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints:
@@ -100,7 +100,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 197.40001
-        y: 33.5
+        y: 33.7
         width: 10
         height: 23
   - m_name: "\u6253\u5305AssetBundle"
@@ -119,7 +119,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints:
@@ -129,8 +129,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 156.6
-        y: 33.5
+        x: 159
+        y: 33.7
         width: 10
         height: 23
   - m_name: "[\u9897\u7C92\u5EA6]\u9884\u89C8"
@@ -149,7 +149,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints:
@@ -160,7 +160,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 141
-        y: 33.5
+        y: 33.7
         width: 10
         height: 23
   - m_name: "[\u9897\u7C92\u5EA6]\u9884\u89C8"
@@ -179,7 +179,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints:
@@ -190,7 +190,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 141
-        y: 33.5
+        y: 33.7
         width: 10
         height: 23
   - m_name: "[\u9897\u7C92\u5EA6]\u9884\u89C8"
@@ -209,7 +209,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints:
@@ -220,7 +220,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 141
-        y: 33.5
+        y: 33.7
         width: 10
         height: 23
   - m_name: "[\u9897\u7C92\u5EA6]\u9884\u89C8"
@@ -239,7 +239,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints:
@@ -250,7 +250,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 141
-        y: 33.5
+        y: 33.7
         width: 10
         height: 23
   - m_name: "[\u5206\u5305]\u8D44\u6E90\u8DEF\u5F84\u5206\u5305"
@@ -269,7 +269,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints:
@@ -279,8 +279,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 262
-        y: 33.5
+        x: 266.2
+        y: 33.7
         width: 10
         height: 23
     - id: a77abac2-87f4-4538-a5ca-f9d6a174b901
@@ -289,8 +289,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 262
-        y: 65.5
+        x: 266.2
+        y: 65.7
         width: 10
         height: 23
     - id: e3f050a3-5680-4a06-a4ce-89df96578277
@@ -299,8 +299,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 262
-        y: 97.5
+        x: 266.2
+        y: 97.7
         width: 10
         height: 23
   - m_name: "\u5206\u5305\u540D:TestChar"
@@ -319,7 +319,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints: []
@@ -339,7 +339,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints: []
@@ -359,7 +359,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints: []
@@ -379,7 +379,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints:
@@ -389,8 +389,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 220
-        y: 33.5
+        x: 223.79999
+        y: 33.7
         width: 10
         height: 23
     - id: 0df5d319-fb4b-49b9-acf9-f9ac4df9f375
@@ -399,8 +399,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 220
-        y: 65.5
+        x: 223.79999
+        y: 65.7
         width: 10
         height: 23
     - id: 6f3fdab0-6216-4131-89b2-aa61a8afa0f3
@@ -409,8 +409,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 220
-        y: 97.5
+        x: 223.79999
+        y: 97.7
         width: 10
         height: 23
     - id: 805eaf59-94fa-4dbd-b20f-ca5a19d5b2a0
@@ -419,8 +419,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 220
-        y: 129.5
+        x: 223.79999
+        y: 129.7
         width: 10
         height: 23
     - id: e7e83b38-c228-43f1-a101-df4edfd34d4f
@@ -429,8 +429,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 220
-        y: 161.5
+        x: 223.79999
+        y: 161.7
         width: 10
         height: 23
   - m_name: "[*]\u521D\u59CB\u5316\u6846\u67B6Assets\u73AF\u5883"
@@ -440,7 +440,7 @@ MonoBehaviour:
     m_nodeInstance:
       m_className: BDFramework.Editor.AssetGraph.Node.BDFrameworkAssetsEnv, BDFramework.Editor,
         Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_instanceData: B64|eyJBc3NldEdyYXBoV2luZG93c01vZGUiOjF9
+      m_instanceData: B64|e30=
     m_inputPoints:
     - id: 427fdfad-5e23-44d2-963d-cf9c18745157
       label: '-'
@@ -449,7 +449,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.5
+        y: 30.7
         width: 21
         height: 29
     m_outputPoints:
@@ -459,8 +459,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 205.8
-        y: 33.5
+        x: 207.96
+        y: 33.7
         width: 10
         height: 23
   m_allConnections:

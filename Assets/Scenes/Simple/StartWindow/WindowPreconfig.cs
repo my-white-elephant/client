@@ -9,6 +9,8 @@ using Game.ILRuntime;
 using LitJson;
 using UnityEngine;
 using UnityEngine.UI;
+using BDFramework.Configure;
+using BDFramework.Editor.Inspector.Config;
 
 public class WindowPreconfig : MonoBehaviour
 {
@@ -48,6 +50,15 @@ public class WindowPreconfig : MonoBehaviour
         {
             inputField.text = "192.168.0.1:10086/AssetBundle";
         }
+
+        var config = GameConfigManager.Inst.GetConfig<Game.Config.ServerConfigProcessor.Config>();
+        BDebug.LogError("windows Preconfig ------" + config.GateServerIp);
+
+        var typeName = typeof(Game.Config.ServerConfigProcessor.Config).FullName;
+        //获取密码
+        var ip = ConfigEditorUtil.GetEditorConfig(typeName, "GateServerIp");
+
+        BDebug.LogError("windows Preconfig 2222 ------" + ip);
     }
 
 

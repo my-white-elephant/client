@@ -9,3 +9,5 @@ Sirenix.OdinInspector.CompatibilityLayer.csproj
 Sirenix.OdinInspector.Modules.UnityMathematics.csproj
 .vs
 obj/
+client.v12.suo
+UpgradeLog.htm

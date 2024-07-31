@@ -2,3 +2,8 @@
 Library/
 Temp/
 client.sln
+Assembly-CSharp-Editor.csproj
+Assembly-CSharp.csproj
+Sirenix.OdinInspector.CompatibilityLayer.Editor.csproj
+Sirenix.OdinInspector.CompatibilityLayer.csproj
+Sirenix.OdinInspector.Modules.UnityMathematics.csproj

@@ -1,5 +1,8 @@
 {
   "dependencies": {
+    "com.code-philosophy.hybridclr": "5.0.0",
+    "com.ourpalm.ilruntime": "2.0.2",
+    "com.popo.bdframework": "2.4.2",
     "com.unity.2d.animation": "3.2.18",
     "com.unity.2d.pixel-perfect": "2.1.0",
     "com.unity.2d.psdimporter": "2.1.11",
@@ -45,5 +48,16 @@
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
     "com.unity.modules.xr": "1.0.0"
-  }
+  },
+  "scopedRegistries": [
+    {
+      "name": "package.openupm.com",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "com.code-philosophy.hybridclr",
+        "com.ourpalm.ilruntime",
+        "com.popo.bdframework"
+      ]
+    }
+  ]
 }

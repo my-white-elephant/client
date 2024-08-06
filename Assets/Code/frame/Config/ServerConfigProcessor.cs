@@ -2,7 +2,7 @@
 using BDFramework.Configure;
 using Sirenix.OdinInspector;
 
-namespace Game.Config
+namespace Qy.Config
 {
     [GameConfig(10, "网络设置")]
     public class ServerConfigProcessor : IConfigProcessor

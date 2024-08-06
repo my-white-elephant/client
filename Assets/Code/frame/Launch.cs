@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Cysharp.Text;
 using BDFramework.Core.Tools;
-using BDFramework.Editor.Inspector.Config;
+using BDFramework.Configure;
 
 // TODO 如果未处于wifi, 则弹出界面, 让用户选择是否下载
 
@@ -217,13 +217,8 @@ public class Launch : MonoBehaviour
     //获取远端 热更路径
     public static string GetRemoteHotFixPath()
     {
-        var typeName = typeof(Game.Config.ServerConfigProcessor.Config).FullName;
-        //ip
-        var ip = ConfigEditorUtil.GetEditorConfig(typeName, "FileServerUrl");
-        //port
-        var port = ConfigEditorUtil.GetEditorConfig(typeName, "FileServerPort");
-
-        return "http://" + ip + ":" + port;
+        var config = GameConfigManager.Inst.GetConfig<Qy.Config.ServerConfigProcessor.Config>();
+        return "http://" + config.FileServerUrl + ":" + config.FileServerPort;
     }
     #endregion
 }

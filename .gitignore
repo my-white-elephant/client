@@ -11,3 +11,15 @@ Sirenix.OdinInspector.Modules.UnityMathematics.csproj
 obj/
 client.v12.suo
 UpgradeLog.htm
+*.csproj
+*/*/.DS_Store
+ProjectSettings/AutoStreamingSettings.asset
+HybridCLRData/
+Assets/3rdPlugins/AssetGraph
+Assets/3rdPlugins/AssetGraph.meta
+Assets/HybridCLRGenerate
+Assets/HybridCLRGenerate.meta
+Assets/Resource/Shaders
+Assets/Resource/Shaders.meta
+DevOps/PublishAssets/
+DevOps/PublishPackages/

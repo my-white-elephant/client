@@ -24,3 +24,5 @@ Assets/Resource/Shaders.meta
 DevOps/PublishAssets/
 DevOps/PublishPackages/
 */.DS_Store
+Assets/AssetGraph/Cache
+Assets/AssetGraph/Cache.meta

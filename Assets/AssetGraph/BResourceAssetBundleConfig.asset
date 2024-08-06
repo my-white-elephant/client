@@ -29,7 +29,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints:
@@ -40,7 +40,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 141
-        y: 33.7
+        y: 33
         width: 10
         height: 23
   - m_name: "\u641C\u96C6shader\u53D8\u4F53"
@@ -59,7 +59,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints:
@@ -69,8 +69,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 148.44
-        y: 33.7
+        x: 147
+        y: 33
         width: 10
         height: 23
   - m_name: "[\u9897\u7C92\u5EA6]\u6D4B\u8BD5\u6A21\u578B\u5B50\u76EE\u5F55"
@@ -89,7 +89,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints:
@@ -100,7 +100,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 197.40001
-        y: 33.7
+        y: 33
         width: 10
         height: 23
   - m_name: "\u6253\u5305AssetBundle"
@@ -119,7 +119,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints:
@@ -129,8 +129,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 159
-        y: 33.7
+        x: 156.6
+        y: 33
         width: 10
         height: 23
   - m_name: "[\u9897\u7C92\u5EA6]\u9884\u89C8"
@@ -149,7 +149,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints:
@@ -160,7 +160,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 141
-        y: 33.7
+        y: 33
         width: 10
         height: 23
   - m_name: "[\u9897\u7C92\u5EA6]\u9884\u89C8"
@@ -179,7 +179,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints:
@@ -190,7 +190,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 141
-        y: 33.7
+        y: 33
         width: 10
         height: 23
   - m_name: "[\u9897\u7C92\u5EA6]\u9884\u89C8"
@@ -209,7 +209,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints:
@@ -220,7 +220,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 141
-        y: 33.7
+        y: 33
         width: 10
         height: 23
   - m_name: "[\u9897\u7C92\u5EA6]\u9884\u89C8"
@@ -239,7 +239,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints:
@@ -250,7 +250,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 141
-        y: 33.7
+        y: 33
         width: 10
         height: 23
   - m_name: "[\u5206\u5305]\u8D44\u6E90\u8DEF\u5F84\u5206\u5305"
@@ -260,7 +260,7 @@ MonoBehaviour:
     m_nodeInstance:
       m_className: BDFramework.Editor.AssetGraph.Node.MultiplePackage, BDFramework.Editor,
         Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_instanceData: B64|eyJncm91cEZpbHRlclBhdGhEYXRhTGlzdCI6W3siT3V0cHV0Tm9kZUlkIjoiYjYyMmQyZjAtMWM5Ny00MTYzLTg3MGMtNWFhZDJlMmYxZDFkIiwiR3JvdXBQYXRoIjoiQXNzZXRzL1Jlc291cmNlX1NWTi9SdW50aW1lL0NoYXIvIn0seyJPdXRwdXROb2RlSWQiOiJhNzdhYmFjMi04N2Y0LTQ1MzgtYTVjYS1mOWQ2YTE3NGI5MDEiLCJHcm91cFBhdGgiOiJBc3NldHMvUmVzb3VyY2UvUnVudGltZS9XaW5kb3dzLyJ9LHsiT3V0cHV0Tm9kZUlkIjoiZTNmMDUwYTMtNTY4MC00YTA2LWE0Y2UtODlkZjk2NTc4Mjc3IiwiR3JvdXBQYXRoIjoiQXNzZXRzL1Jlc291cmNlX1NWTi9Nb2RlbDMvIn1dfQ==
+      m_instanceData: B64|eyJncm91cEZpbHRlclBhdGhEYXRhTGlzdCI6W3siT3V0cHV0Tm9kZUlkIjoiYjYyMmQyZjAtMWM5Ny00MTYzLTg3MGMtNWFhZDJlMmYxZDFkIiwiR3JvdXBQYXRoIjoiQXNzZXRzL1Jlc291cmNlL1J1bnRpbWUvMC8ifSx7Ik91dHB1dE5vZGVJZCI6ImE3N2FiYWMyLTg3ZjQtNDUzOC1hNWNhLWY5ZDZhMTc0YjkwMSIsIkdyb3VwUGF0aCI6IkFzc2V0cy9SZXNvdXJjZS9SdW50aW1lLzIyLyJ9XX0=
     m_inputPoints:
     - id: 5395cff0-0426-4c68-8543-278f21171c93
       label: '-'
@@ -269,48 +269,38 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints:
     - id: b622d2f0-1c97-4163-870c-5aad2e2f1d1d
-      label: Assets/Resource_SVN/Runtime/Char/
+      label: Assets/Resource/Runtime/0/
       parentId: 11c7368e-660b-4bc6-956d-791ee29cd6b8
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 266.2
-        y: 33.7
+        x: 219
+        y: 33
         width: 10
         height: 23
     - id: a77abac2-87f4-4538-a5ca-f9d6a174b901
-      label: Assets/Resource/Runtime/Windows/
+      label: Assets/Resource/Runtime/22/
       parentId: 11c7368e-660b-4bc6-956d-791ee29cd6b8
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 266.2
-        y: 65.7
+        x: 219
+        y: 65
         width: 10
         height: 23
-    - id: e3f050a3-5680-4a06-a4ce-89df96578277
-      label: Assets/Resource_SVN/Model3/
-      parentId: 11c7368e-660b-4bc6-956d-791ee29cd6b8
-      isInput: 0
-      buttonRect:
-        serializedVersion: 2
-        x: 266.2
-        y: 97.7
-        width: 10
-        height: 23
-  - m_name: "\u5206\u5305\u540D:TestChar"
+  - m_name: "\u5206\u5305\u540D:0"
     m_id: 2f5a7eba-f63a-4769-9d76-1d3b7951d455
     m_x: 2436
     m_y: 372
     m_nodeInstance:
       m_className: BDFramework.Editor.AssetGraph.Node.MultiplePackageName, BDFramework.Editor,
         Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_instanceData: B64|eyJQYWNha2dlTmFtZSI6IlRlc3RDaGFyIn0=
+      m_instanceData: B64|eyJQYWNha2dlTmFtZSI6IjAifQ==
     m_inputPoints:
     - id: d3bf21e9-99bd-43f2-88a6-df7bcdca8113
       label: '-'
@@ -319,38 +309,18 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints: []
-  - m_name: "\u5206\u5305\u540D:TestNull"
-    m_id: a48b9bc3-7590-480b-b1ef-41ac4e3878b3
-    m_x: 2460
-    m_y: 804
-    m_nodeInstance:
-      m_className: BDFramework.Editor.AssetGraph.Node.MultiplePackageName, BDFramework.Editor,
-        Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_instanceData: B64|eyJQYWNha2dlTmFtZSI6IlRlc3ROdWxsIn0=
-    m_inputPoints:
-    - id: 5433a767-74f3-4584-8c26-f78dd94823ca
-      label: '-'
-      parentId: a48b9bc3-7590-480b-b1ef-41ac4e3878b3
-      isInput: 1
-      buttonRect:
-        serializedVersion: 2
-        x: 0
-        y: 30.7
-        width: 21
-        height: 29
-    m_outputPoints: []
-  - m_name: "\u5206\u5305\u540D:TestWindow"
+  - m_name: "\u5206\u5305\u540D:22"
     m_id: c58ab6fd-f457-4f8d-a53e-38608b4b0a87
     m_x: 2520
     m_y: 624
     m_nodeInstance:
       m_className: BDFramework.Editor.AssetGraph.Node.MultiplePackageName, BDFramework.Editor,
         Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_instanceData: B64|eyJQYWNha2dlTmFtZSI6IlRlc3RXaW5kb3cifQ==
+      m_instanceData: B64|eyJQYWNha2dlTmFtZSI6IjIyIn0=
     m_inputPoints:
     - id: b8b334b8-64e4-4cec-b27a-084bfdc7f20b
       label: '-'
@@ -359,7 +329,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints: []
@@ -379,7 +349,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints:
@@ -389,8 +359,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 223.79999
-        y: 33.7
+        x: 220
+        y: 33
         width: 10
         height: 23
     - id: 0df5d319-fb4b-49b9-acf9-f9ac4df9f375
@@ -399,8 +369,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 223.79999
-        y: 65.7
+        x: 220
+        y: 65
         width: 10
         height: 23
     - id: 6f3fdab0-6216-4131-89b2-aa61a8afa0f3
@@ -409,8 +379,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 223.79999
-        y: 97.7
+        x: 220
+        y: 97
         width: 10
         height: 23
     - id: 805eaf59-94fa-4dbd-b20f-ca5a19d5b2a0
@@ -419,8 +389,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 223.79999
-        y: 129.7
+        x: 220
+        y: 129
         width: 10
         height: 23
     - id: e7e83b38-c228-43f1-a101-df4edfd34d4f
@@ -429,8 +399,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 223.79999
-        y: 161.7
+        x: 220
+        y: 161
         width: 10
         height: 23
   - m_name: "[*]\u521D\u59CB\u5316\u6846\u67B6Assets\u73AF\u5883"
@@ -449,7 +419,7 @@ MonoBehaviour:
       buttonRect:
         serializedVersion: 2
         x: 0
-        y: 30.7
+        y: 30
         width: 21
         height: 29
     m_outputPoints:
@@ -459,8 +429,8 @@ MonoBehaviour:
       isInput: 0
       buttonRect:
         serializedVersion: 2
-        x: 207.96
-        y: 33.7
+        x: 205.8
+        y: 33
         width: 10
         height: 23
   m_allConnections:
@@ -500,24 +470,6 @@ MonoBehaviour:
     m_toNodeId: 11c7368e-660b-4bc6-956d-791ee29cd6b8
     m_toNodeConnectionPoiontId: 5395cff0-0426-4c68-8543-278f21171c93
     m_label: "\u9884\u89C8\u6253\u5305"
-  - m_id: 88b5707e-7b08-4dc1-94ec-982ccd4517ca
-    m_fromNodeId: 11c7368e-660b-4bc6-956d-791ee29cd6b8
-    m_fromNodeConnectionPointId: b622d2f0-1c97-4163-870c-5aad2e2f1d1d
-    m_toNodeId: 2f5a7eba-f63a-4769-9d76-1d3b7951d455
-    m_toNodeConnectionPoiontId: d3bf21e9-99bd-43f2-88a6-df7bcdca8113
-    m_label: Assets/Resource_SVN/Runtime/Char/
-  - m_id: 25278fdd-e841-420b-8e6b-d173b0250ead
-    m_fromNodeId: 11c7368e-660b-4bc6-956d-791ee29cd6b8
-    m_fromNodeConnectionPointId: e3f050a3-5680-4a06-a4ce-89df96578277
-    m_toNodeId: a48b9bc3-7590-480b-b1ef-41ac4e3878b3
-    m_toNodeConnectionPoiontId: 5433a767-74f3-4584-8c26-f78dd94823ca
-    m_label: Assets/Resource_SVN/Model3/
-  - m_id: 43cb5e91-cb3c-4de2-aa82-0902abec8038
-    m_fromNodeId: 11c7368e-660b-4bc6-956d-791ee29cd6b8
-    m_fromNodeConnectionPointId: a77abac2-87f4-4538-a5ca-f9d6a174b901
-    m_toNodeId: c58ab6fd-f457-4f8d-a53e-38608b4b0a87
-    m_toNodeConnectionPoiontId: b8b334b8-64e4-4cec-b27a-084bfdc7f20b
-    m_label: Assets/Resource/Runtime/Windows/
   - m_id: b154aca8-0c9c-449a-a723-beca84d3f49a
     m_fromNodeId: ecbfb000-a67d-4e67-9eab-0fc9da0bfb6d
     m_fromNodeConnectionPointId: b1b0ab41-5f5f-412b-a279-4bb298f31aac
@@ -566,7 +518,19 @@ MonoBehaviour:
     m_toNodeId: 4e93d487-bd56-4bd3-a305-231aeed30565
     m_toNodeConnectionPoiontId: 4bd99a94-2b91-4b23-b0e6-c04bf371d6ea
     m_label: +
-  m_lastModified: 133110951030840033
+  - m_id: b23794f1-69c1-4671-adcb-12de08de0dca
+    m_fromNodeId: 11c7368e-660b-4bc6-956d-791ee29cd6b8
+    m_fromNodeConnectionPointId: b622d2f0-1c97-4163-870c-5aad2e2f1d1d
+    m_toNodeId: 2f5a7eba-f63a-4769-9d76-1d3b7951d455
+    m_toNodeConnectionPoiontId: d3bf21e9-99bd-43f2-88a6-df7bcdca8113
+    m_label: Assets/Resource/Runtime/0/
+  - m_id: 57fcc53c-4753-4936-a5b1-cee88061c15f
+    m_fromNodeId: 11c7368e-660b-4bc6-956d-791ee29cd6b8
+    m_fromNodeConnectionPointId: a77abac2-87f4-4538-a5ca-f9d6a174b901
+    m_toNodeId: c58ab6fd-f457-4f8d-a53e-38608b4b0a87
+    m_toNodeConnectionPoiontId: b8b334b8-64e4-4cec-b27a-084bfdc7f20b
+    m_label: Assets/Resource/Runtime/22/
+  m_lastModified: 133674147763348510
   m_version: 2
   m_graphDescription: "BDFramework\u7684AssetBundle\u6253\u5305\u914D\u7F6E"
   m_useAsAssetPostprocessor: 0

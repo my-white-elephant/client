@@ -1,0 +1,22 @@
+syntax = "proto3";
+package qy.proto;
+import "base.proto";
+
+// 登录模块
+enum SubCommandLogin {
+  kSubVisitorLogin = 0;    // 游客登陆
+  kCmdLoginResult = 100;   // 登录结果
+};
+
+// 游客登录
+message SubVisitorLogin {
+  string mac_address = 1;
+};
+
+// 登陆返回
+message CmdLoginResult {
+  int32 error_no = 1;
+  string error_message = 2;
+  UserInfo user_info = 3;
+  int32 offline_kindid = 4;  // 是否断线重连
+};

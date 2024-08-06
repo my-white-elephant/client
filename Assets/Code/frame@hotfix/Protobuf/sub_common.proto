@@ -1,0 +1,13 @@
+syntax = "proto3";
+package qy.proto;
+
+// 通用子消息号
+enum SubCommand {
+  kCmdNote = 0;  // 通用消息
+};
+
+// 通用消息
+message CmdNote {
+  int32 error_no = 1;        // 错误码
+  string error_message = 2;  // 信息
+}

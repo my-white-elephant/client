@@ -1,0 +1,108 @@
+syntax = "proto3";
+package qy.proto;
+
+// 财富类型
+enum Treasure {
+  kTreasureUnknown = 0;  // 未知类型
+  kTreasureScore = 1;    // 积分
+  kTreasureMoney = 2;    // money
+  kTreasureFk = 3;       // 房卡
+  kTreasureGold = 4;     // 金币
+  kTreasureDiamond = 5;  // 钻石
+};
+
+// 服务器类型
+enum ServerType {
+  kUnknownServer = 0;   // 未知类型
+  kDatabaseServer = 1;
+  kGateServer = 2;
+  kRoomServer = 3;
+};
+
+// 玩家信息
+message UserInfo {
+  message Base {
+    int32 uid = 1;        // 索引
+    string nickname = 2;  // 名称
+    int32 gender = 3;     // 性别
+    string headurl = 4;   // 头像
+  }
+  message Treasure {
+    int64 fk = 1;       // 房卡数量
+    int64 gold = 2;     // 金币数量
+    int64 diamond = 3;  // 钻石数量
+  }
+  message Room {
+    int32 tableid = 1;      // 所在桌子
+    int32 chairid = 2;      // 所在椅子
+    int32 UserStatusL = 3;  // 用户状态 定义在RoomServer
+    int32 UserStatusH = 4;  // 用户状态 UserStatusH
+    //根据不同游戏模式显示不同数据, 比如房卡场为积分, 金币场为金币..(子游戏统一使用该数据)
+    float score = 5;
+  }
+
+  Base base = 1;          // 基础信息
+  Treasure treasure = 2;  // 财富信息
+  Room room = 3;          // 房间信息
+};
+
+// room err
+enum RoomError {
+  kSuccess = 0;                    // 没有错误
+
+  kCallbackOutTime = 1;            // callback超时
+  kPlayerIsNull = 2;               // 从player_manager获取的player null
+  kCreateTableFail = 3;            // 创建桌子失败
+  kFindTableidFail = 4;            // 没有找到桌子
+
+  kTableNull = 10;                 // 桌子为空
+  kPlayerNull = 11;                // 玩家为空
+
+  // enter table
+  kEnterNotAllowStranger = 12;     // 游戏已开始&&不允许旁观
+
+  // sit table
+  kSitAlreayStart = 13;            // 游戏已开始
+  kSitNoFreeChair = 14;            // 无空闲椅子
+  kSitLastRound = 15;              // 最后一局, 不允许加入
+  kSitNotSameTable = 16;           // 不在当前桌子
+
+  // standup
+  kStandUpNotSitInTable = 17;      // 旁观用户没必要站起
+  kStandUpAlreadyStart = 18;       // 游戏已开始 && 非旁观用户 不允许站起
+
+  // leave
+  kLeaveNotSameTable = 19;         // 不在当前桌子
+  kLeaveAlreadyStart = 20;         // 游戏已开始
+
+  // ready
+  kReadyAlreadAeady = 21;          // 已经是准备状态
+  kReadyAlreadyPlaying = 22;       // 已经是playing状态
+  kReadyNotSitOrPlaying = 23;      // 不在sit && playing状态
+  kReadyAlreadyStart = 24;         // 游戏已开始
+  // cancel ready
+  kCancelReadyAlreadyStart = 25;   // 游戏已开始
+  kCancelReadyNotInReady = 26;     // 非准备状态
+
+  // host
+  kHostNotSitTable = 27;           // 没有sit
+  kHostAlreadyTuoguan = 28;        // 已经是托管
+  kCancelHostNotSitTable = 29;     // not sit
+  kCancelHostAlready = 30;         // 非托管状态
+
+  // get fk roomrule
+  kFkSizeErr = 110;                // 传递的choose_values != cfg.size
+  // get gold roomrule
+  kGoldRoomRuleNotFound = 111;     // 没有找到gold roomrule
+
+  //check ticket
+  kTicketWrongTablemode = 115;     // 未知tablemode
+  kTicketFkGetCounttype = 116;     // 房卡模式, 获取第几大局失败
+  kTicketNotEnough = 117;          // 门票不足
+  kTicketContinueNotEnough = 118;  // 游戏资格 不够
+
+  //enter fk table
+  kEnterTableidIntoNoFk = 130;     // 使用tableid 进入非房卡房间
+
+  kUnknownError = 1000;            // 未知错误, 正常不会进入
+};

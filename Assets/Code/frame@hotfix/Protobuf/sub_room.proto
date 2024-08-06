@@ -1,0 +1,207 @@
+syntax = "proto3";
+package qy.proto;
+import "base.proto";
+
+// 房间模块
+enum SubCommandRoom {
+  kCmdEnterSubRoom = 0;      // 进入子游戏
+  kCmdLeaveSubRoom = 1;      // 离开子游戏
+  kCmdPlayerTreasure = 2;    // 玩家财富变更(不在子游戏中.client无需处理)
+
+  // 玩家动作 (坐下, 站起, 准备, 离开, 更换位置)
+  kSubSitDown = 7;           // *坐下请求(用户加入或成功创建房间,服务器主动让玩家坐下,不需要请求)
+  kSubReady = 8;             // 用户准备|取消准备
+  kSubStandup = 9;           // #起立请求 TODO(wcq) 非房主解散房间，发送的是该消息，放在15的处理流程中
+  kSubHost = 10;             // 玩家托管|取消托管
+  kSubChangeGoldTable = 11;  // 金币场换桌
+
+  // 解散房间
+  kSubAskDismiss = 21;      // 发起申请解散房间
+  kSubVoteDismiss = 121;    // 单人投票
+  kCmdVoteDismiss = 221;    // 广播单人投票
+  kCmdDismissResult = 321;  // 广播解散房间最终结果
+
+  kSubAskRoomRule = 22;      // 请求游戏房间规则 (无结构体)
+  kCmdAskRoomRule = 122;     // 请求游戏房间规则 返回
+  kSubAskPlayerInfo = 222;   // 请求用户信息 (无结构体)
+  kCmdAskUserInfo = 322;     // 请求用户信息 返回
+  kCmdAskUserInfoFin = 422;  // 请求用户信息 结束 TODO(wcq) 这个应该是没必要的, 后期删除
+  kSubAskScreen = 522;       // 请求游戏场景
+  kCmdAskScreen = 622;       // 请求游戏场景 返回
+};
+
+// 用户状态 low
+enum UserStatusL {
+  kFree = 0;     // 没有状态--没有在Table中,client清空玩家
+  kSit = 1;      // 坐下
+  kStandUp = 2;  // 站立(旁观)
+  kReady = 3;    // 准备状态
+  kPlaying = 4;  // 游戏中
+};
+
+// 用户状态 high 与low不互斥
+enum UserStatusH {
+  // 托管:     kNormal -> kHosting
+  // 掉线:     kNormal | kHosting -> kOffline
+  // 取消托管: kHostring -> kNormal
+  // 断线重连: kOffline -> kNormal
+  // 所以 OFFLINE中包含了托管的状态
+
+  kNormal = 0;   // 正常状态
+  kHosting = 1;  // 托管
+  kOffline = 2;  // 掉线 -- 掉线8s之后设置为托管状态
+};
+
+// 房间类型
+enum TableMode {
+  kFkTable = 0;
+  kMatchTable = 1;
+  kGoldTable = 2;
+  kFkGoldTable = 3;
+  kClubTable = 4;
+}
+
+// 房间规则
+message RoomRule {
+  message SubGameRule {
+    string title = 1;
+    int32 value = 2;
+  }
+
+  RoomRuleCommon common = 1;         // 通用房间规则
+  repeated SubGameRule subgame = 2;  // 子游戏规则
+}
+
+// 通用房间规则
+message RoomRuleCommon {
+  int32 kindid = 1;                     // kindid
+  TableMode table_mode = 2;             // 游戏模式
+  int32 gold_level = 3;                 // 金币场房间等级  TODO(wcq) 删除
+
+  int32	game_count = 4;                 // 游戏局数 0-无限局
+  int32	player_count = 5;               // 玩家数量 最大椅子数目(必须大于0的数值)
+  int32	pay_type = 6;                   // 支付方式，0房主支付、1AA制 -- 房卡模式才需要
+
+  Treasure treasure_type = 7;           // 门票扣除
+  int32 treasure_count = 8;
+  Treasure treasure_continue_type = 9;  // 游戏资格检测 TODO(wcq) 删除
+  int32 treasure_continue_count = 10;  // TODO(wcq) 删除
+
+  bool allow_same_ip = 11;              // 允许同IP
+  bool allow_distance_in_300 = 12;      // 允许300米
+  bool allow_stranger = 13;             // 允许旁观
+};
+
+
+// 玩家进入子游戏
+message CmdEnterSubRoom {
+  int32 kindid=1;
+};
+
+// 玩家财富变更
+message CmdPlayerTreasure {
+  int32 chairid = 1; // 椅子号
+  int32 score = 2;   // 最新的财富值
+  int32 useless = 3; // 防空 TODO(wcq) 这个设计很蠢, 删除防空这个设计
+};
+
+// 用户准备
+message SubReady {
+  bool ready = 1;  // true: ready; false: cancel ready
+};
+
+// 用户起立
+message SubStandup {
+  // TODO(wcq) 应该什么都不传递
+  int32 tableid = 1;     // 桌子位置
+  int32 chairid = 2;     // 椅子位置
+  bool force_leave = 3;  // 强行离开
+};
+
+// 用户托管
+message SubHost {
+  bool host = 1;  // true:托管; false:取消托管
+}
+
+// 单人投票表决
+message SubVoteDismiss {
+  bool agree = 1; //是否同意解散
+};
+
+// 单人投票表决广播
+message CmdVoteDismiss {
+  int32 vote_chairid = 1;  // 操作者chair
+  bool agree = 2;	   // 是否同意
+};
+
+// 解散房间结果广播
+message CmdDismissResult {
+  bool sucess = 1;  // 是否成功解散
+};
+
+// 请求房间规则返回
+message CmdAskRoomRule {
+  int32 tableid = 1;         //
+  bool game_start = 2;       // 游戏是否已开始 0未开始, 1开始
+  TableMode table_mode = 3;  // 房间类型
+  int32 chair_count = 4;     // 椅子数
+  bytes subgame_rule = 5;    // 子游戏规则
+};
+
+// 录像回放
+message TableVideo {
+  message User {
+    int32 userid = 1;     // uid
+    string name = 2;      // 玩家昵称
+    string head_url = 3;  // 头像地址
+    int64 score = 4;      // 玩家得分
+    int32 chairid = 5;    // 椅子号
+  };
+
+  //消息数据
+  message Data {
+    int32 subcmd = 1;
+    int32 chairid = 2;
+    bytes data = 3;
+  }
+
+  int32 kindid = 1;          // 游戏类型
+  int32 tableid = 2;         // 桌子号
+  TableMode table_mode = 3;  // 桌子类型
+  int32 chair_count = 4;     // 椅子数量
+  bytes subgame_rule = 5;    // 子游戏规则
+  repeated User user = 6;    // 用户信息
+  repeated Data data = 7;    // 消息协议数据
+}
+
+
+//断线重连 TODO(wcq) delete
+message STR_SUB_CG_USER_RECONNECT_ROOM {
+  // int32 cbMask; //0-不重连 1-重连
+};
+//断线重连返回 TODO(wcq) delete
+message STR_CMD_GC_USER_RECONNECT_ROOM {
+  int32 retCode = 1; //返回值，0成功  1失败
+  RoomRuleCommon strTableRule = 2;			//大厅的房间规则
+  uint32 dwPassWord = 3; //房间密码
+  uint32 wChairID = 4; //椅子号
+
+  int32 cbGameCount = 5;            //游戏局数
+  int32 cbPlayerCount = 6;          //玩家人数
+  int32 cbPayType = 7;              //支付方式
+  uint32 lSinglePayCost = 8;         //单人支付费用
+  int32 gameMod = 9;                //游戏模式
+};
+
+//断线重连  解散面板状态 TODO(wcq) delete
+message STR_CMD_GR_FRAME_GAME_DISSMISS {
+  repeated uint32					dwUserID = 1;					//用户ID
+  repeated int32					cbAgree = 2;                            //是否同意解散		0-不同意	1-同意   2-未表决
+};
+
+//桌子状态 TODO(wcq) delete
+message StrCmdRoomStatusAct {
+  // TODO(wcq) 暂时注释
+  // TableStatus status = 1;  //桌子状态
+  TableMode tablemode=1;   //房间模式
+};

@@ -1,0 +1,105 @@
+syntax = "proto3";
+package qy.proto;
+
+// 大厅模块
+enum SubCommandLobby {
+  kSubRefreshUserInfo = 0;    // 刷新用户信息
+  kCmdRefreshUserInfo = 100;  // 刷新用户信息返回
+
+  kSubModifyUserInfo = 1;     // 修改个人资料
+  kCmdModifyUserInfo = 101;   // 修改个人资料返回
+
+  kSubQueryDjRecords = 3;     // 大局战绩查询
+  kCmdQueryDjRecords = 103;   // 大局战绩返回
+
+  kSubQueryXjRecords = 4;     // 小局战绩查询
+  kCmdQueryXjRecords = 104;   // 小局战绩返回
+
+  kSubQueryXjVideo = 5;       // 小局录像回放
+  kCmdQueryXjVideo = 105;     // 小局录像回放返回
+};
+
+// 修改个人资料
+message SubModifyUserInfo {
+  string name = 1;       // 昵称
+  int32	gender = 2;      // 性别
+  string head_url = 3;   // 头像地址
+  string signature = 4;  // 个性签名
+  string real_name = 5;  // 真实姓名
+  string id_card = 6;    // 身份证号
+  string phone = 7;      // 手机号
+};
+
+// 修改个人资料返回
+message CmdModifyUserInfo {
+  int64 error_no=1;
+  string error_message=2;
+};
+
+// 大局战绩查询
+message SubQueryDjRecords {
+  int32 clubid = 1;  // 大厅为0
+};
+
+// 大局战绩返回
+message CmdQueryDjRecords {
+  message Item {
+    message Player {
+      int32 uid = 1;       // id
+      string name = 2;	   // 玩家昵称
+      string head_url = 3; // 头像地址
+      int32 chairid = 4;  // 玩家椅子位置
+      int32 winner = 5;    // 玩家总分
+      int64 score = 6;     // 玩家总分
+      string onlyid = 7;   //
+    };
+
+    int32 tableid = 1;            // 桌子id
+    int32 game_mode = 2;          // 桌子类型（0房、1比赛、2金、3房金、4工会）
+    int32 game_count = 3;         // 总局数
+    int32 player_count = 4;       // 玩家数
+    int32 kindid = 5;             // 游戏类型
+    int32 clubid = 6;             // 俱乐部id
+    int64 time = 7;               // 时间
+    string onlyid = 8;            // 大局唯一标识
+    repeated Player players = 9;  // 玩家信息
+  }
+
+  repeated Item dj_items = 1;
+};
+
+// 小局战绩查询
+message SubQueryXjRecords {
+  string onlyid = 1;  // 大局唯一标识
+};
+// 小局战绩返回
+message CmdQueryXjRecords {
+  message Item {
+    message Player {
+      int32 userid = 1;     // id
+      string name = 2;	    // 玩家昵称
+      string head_url = 3;  // 头像地址
+      int32 chairid = 4;    // 玩家椅子位置
+      int32 winner = 5;     // 玩家总分
+      int64 score = 6;      // 玩家总分
+      int32 cur_count = 7;  // 当前局数
+    };
+
+    uint32 tableid = 1;
+    uint32 cur_count = 2;         // 当前局数
+    uint32 player_count = 3;      // 玩家数
+    string onlyid = 4;            // 唯一标识
+    int64 time = 5;               // 时间
+    string sub_data = 6;          // 子游戏特有数据
+    repeated Player players = 7;  // 玩家信息
+  }
+
+  repeated Item xj_items = 1;
+};
+
+// 小局录像回放查询; 返回的结构体为table_video
+// TODO(wcq) table_video重新整理
+message SubQueryXjVideo {
+  int32 cur_count = 1;  // 局数
+  string onlyid = 2;    // 唯一标识
+};

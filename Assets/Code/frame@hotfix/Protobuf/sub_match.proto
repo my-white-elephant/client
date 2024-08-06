@@ -1,0 +1,137 @@
+syntax = "proto3";
+package qy.proto;
+
+// 比赛场模块
+enum SubCommandMatch {
+  kSubQueryMatchConfig = 0;      // 请求比赛场配置信息(无结构体)
+  kCmdQueryMatchConfig = 100;    // 请求比赛场配置信息返回
+
+  kSubMatchActEnter = 1;         // 比赛场报名
+  kCmdMatchActEnter = 101;       // 比赛场报名返回
+
+  kSubMatchActCancel = 2;        // 玩家取消报名(无结构体)
+  kCmdMatchActCancel = 102;      // 玩家取消报名返回
+
+  kSubQueryMatchInfo = 3;        // 请求人数&&时间(无结构体)
+  kCmdQueryMatchInfo = 103;      // 请求人数&&时间返回
+
+  kSubQueryMatchRank = 4;        // 请求所有人排名(无结构体)
+  kCmdQueryMatchRank = 104;      // 请求所有人排名返回
+
+  kSubQueryMatchSelfRank = 5;    // 请求自身排名(无结构体)
+  kCmdQueryMatchSelfRank = 105;  // 请求自身排名返回
+
+  kCmdLeave = 6;                 // 玩家离开比赛(奖励信息 && 排名信息)
+  kCmdStageInfo = 7;             // 下阶段信息 && 自身晋级排名信息
+
+  kCmdMatchStart = 8;            // 比赛开始(无结构体)
+  kCmdMatchCancel = 9;           // 比赛取消
+};
+
+// 比赛场规则
+message MatchConfig {
+  // 阶段信息
+  message Stage {
+    string name = 1;         // 初赛、半决赛、决赛..
+    int32 game_count = 2;    // 游戏局数
+    int32 player_count = 3;  // 玩家数
+    int32 win_rule = 4;      // 晋级规则. 同桌比较/全桌比较 1,2,
+    int32 win_quota = 5;     // 晋级名额
+  };
+  // 奖励信息
+  message Reward {
+    int32 ranking_start = 1;  // 排名begin
+    int32 randing_end = 2;    // 排名end
+    int32 award_type = 3;     // 奖励类型
+    int32 award_count = 4;    // 奖励数量
+    string desc = 5;          // 奖励描述
+  };
+
+  // 比赛场信息
+  int32 matchid = 1;           // 比赛场标志--该字段非配置信息, 由match_manager生成
+  int32 kindid = 2;            //
+  int32 match_type = 3;        // 比赛类型 -- 同kindid可有多种类型的比赛
+  string title = 4;            // 标题
+  string desc = 5;             // 比赛描述
+  repeated Stage stage = 6;    // 阶段信息
+  repeated Reward reward = 7;  // 奖励信息
+
+  // 比赛场属性
+  uint32 start_time = 8;       // 开始时间(时间戳秒)（0人满即开, 其他定时开赛)
+  uint32 period_time = 9;      // 创建间隔(分钟)
+  uint32 min_pcount = 10;      // 最少参赛人数
+  uint32 fee_type = 11;        // 报名费类型 0-金币 1-砖石 2-门票
+  uint32 fee_count = 12;       // 报名费
+
+  // 机器人信息
+  uint32 robot_count = 13;     // 机器人数量
+};
+
+// 比赛场配置信息返回
+message CmdQueryMatchConfig {
+  repeated MatchConfig matchs = 1;
+};
+
+// 比赛场报名
+message SubMatchActEnter {
+  int32 matchid = 1;
+};
+
+// 比赛场报名返回
+message CmdMatchActEnter {
+  int32 error_no = 1;  // 0成功;其他失败
+  int32 matchid = 2;
+}
+
+// 比赛场取消报名返回
+message CmdMatchActCancel {
+  int32 error_no = 1;  // 0成功;其他失败
+  int32 matchid = 2;
+};
+
+// 请求人数&&时间 返回
+message CmdQueryMatchInfo {
+  message Item {
+    int32 matchid = 1;
+    int32 cur_player_count=2;  // 比赛当前报名人数
+    int32 cur_time_count=3;    // 比赛当前倒计时时间(时间单位为秒)
+  };
+  repeated Item items = 1;
+  int32 matchid = 2;  // 自身已经报名的比赛场
+}
+
+// 请求所有人排名返回
+message CmdQueryMatchRank {
+  message Rank{
+    int32 uid = 1;
+    int32 rankid = 2;  // 排名
+    double score = 3;
+  }
+  repeated Rank ranks = 1;
+};
+
+// 请求自身排名返回
+message CmdQueryMatchSelfRank {
+  int32 rankid = 1;
+  double score = 2;
+};
+
+// 玩家离开比赛信息
+message CmdLeave {
+  bool is_out = 1;        // 淘汰 client展示淘汰界面;
+  int32 rankid = 2;       // 排名
+  int32 award_type = 3;   // 奖励类型
+  int32 award_count = 4;  // 奖励数量
+}
+
+// 下阶段信息 && 自身晋级排名信息
+message CmdStageInfo {
+  int32 rankid = 1;       // 自身排名
+  int32 stage_index = 2;  // 阶段索引
+  string stage_name = 3;  // 阶段描述
+}
+
+// 比赛取消
+message CmdMatchCancel {
+  string desc =1;  // 比赛取消原因
+}

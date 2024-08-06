@@ -1,0 +1,9 @@
+syntax = "proto3";
+package qy.proto;
+
+enum SubCommandRank {
+  kSubQueryRank = 0;    //请求排行榜
+  kCmdQueryRank = 100;  //请求排行榜返回
+};
+
+// TODO(wcq) 增加 kSubQueryRank 和 kCmdQueryRank的结构体

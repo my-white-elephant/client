@@ -1,0 +1,17 @@
+syntax = "proto3";
+package qy.proto;
+
+// 主消息号
+enum MainCommand {
+  kCommon = 0;   // 通用消息
+  kLogin = 2;    // 登陆模块
+  kLobby = 3;    // 大厅模块
+  kGame = 4;     // 游戏列表
+  kRoom = 5;     // 游戏房间
+  kSubGame = 6;  // 子游戏
+  kMatch = 7;    // 比赛场
+  kTask = 8;     // 任务
+  kRank = 9;     // 排行榜
+  // kShop
+  // kClub
+};

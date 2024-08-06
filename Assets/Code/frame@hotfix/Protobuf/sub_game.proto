@@ -1,0 +1,102 @@
+syntax = "proto3";
+package qy.proto;
+
+// 游戏模块
+enum SubCommandGame {
+  kSubQueryGoldRooms = 0;    // 请求金币房列表
+  kCmdQueryGoldRooms = 100;  // 请求金币房列表返回
+
+  // 创建房间
+  kSubQueryRoomRule = 1;     //请求房间规则配置
+  kCmdQueryRoomRule = 101;   //请求房间规则配置返回 (返回 FkRuleConfig)
+  kSubCreateRoom = 201;      //设置房间规则, 并创建房间
+
+  // 加入房间
+  kSubJoinFkRoom = 2;        // 加入房间. 无论是金币场还是房卡场, 根据房间号加入; 非机器人加入金币场,会被CenterServer屏蔽
+  kSubJoinGoldRoom = 3;      // 加入金币房间
+};
+
+// Fk房间规则配置
+message FkRuleConfig {
+  message Item {
+    message Value {
+      string client = 1;  // 在client的显示
+      int32 server = 2;   // 对应server的值
+    }
+    // 下拉列表
+    // 非关联toggle: 比如<  随锅下注○  大鬼九○ >
+    // 关联toggle:   比如<  底分:50○ 100○ 150○ >
+    int32 type = 1;            // 1下拉列表; 2非关联; 3关联
+    string title = 2;          // 规则名字
+    repeated Value value = 3;  // 规则选择
+  }
+
+  int32 kindid = 1;
+  repeated Item item = 2;  // 规则配置
+}
+
+// Gold房间规则配置
+message GoldRuleConfig {
+  message Item {
+    message Rule {
+      string title = 1;  // 规则名字
+      int32 value = 2;   // 规则在server的value
+    }
+    int32 level = 1;         // 房间等级
+    string title = 2;        // 房间名字
+    string body = 3;         // 房间说明
+    int32 min_gold = 4;      // 进入最小金币 (0表示不限制)
+    int32 max_gold = 5;      // 进入最大金币 (0表示不限制)
+    repeated Rule rule = 6;  // 对应FkRuleConfig中的规则选择
+  }
+
+  int32 kindid = 1;
+  repeated Item item = 2;
+}
+
+// 金币房信息
+message GoldRoomInfo {
+  int32 kindid = 1;
+  int32 level = 2;       // 房间等级
+  string title = 3;      // 房间名字
+  string body = 4;       // 房间说明
+  int32 min_gold = 5;    // 进入最小金币 (0表示不限制)
+  int32 max_gold = 6;    // 进入最大金币 (0表示不限制)
+};
+
+
+// 请求金币房列表
+message SubQueryGoldRooms {
+  int32 kindid = 1;
+}
+
+// 请求金币房列表返回
+message CmdQueryGoldRooms {
+  repeated GoldRoomInfo item = 1;
+}
+
+// 请求房间规则配置
+message SubQueryRoomRule {
+  int32 kindid = 1;
+};
+
+// 设置房间规则, 并创建房间
+message SubCreateRoom {
+  message Rule {
+    string title = 1;  // 规则名字
+    int32 value = 2;   // 规则在server的value
+  }
+
+  int32 kindid = 1;
+  repeated Rule rule = 2;  // 规则选择
+};
+
+// 加入桌子 -- 需要密码
+message SubJoinFkRoom {
+  int32 tableid = 1;  // 房间号
+};
+// 加入桌子 -- 加入大厅金币场桌子
+message SubJoinGoldRoom {
+  int32 kindid = 1;
+  int32 level = 2;  // 金币场等级
+};

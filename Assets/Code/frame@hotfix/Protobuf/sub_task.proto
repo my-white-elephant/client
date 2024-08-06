@@ -1,0 +1,60 @@
+syntax = "proto3";
+package qy.proto;
+
+enum SubCommandTask {
+  kSubQueryTask = 0;     //请求任务列表(无结构体)
+  kCmdQueryTask = 100;   //请求任务列表返回
+
+  kSubRewardTask = 1;    //任务完成领奖
+  kCmdRewardTask = 101;  //任务完成领奖返回
+};
+
+enum TaskStatusType {
+  kTaskStatusFree = 0;   // 未完成
+  kTaskStatusDone = 1;   // 完成未领奖
+  kTaskStatusAward = 2;  // 完成已领奖
+}
+
+// 单条任务配置
+message TaskConfig {
+  int32 id = 1;  // 任务索引
+  int32 type = 2;  // 任务类型
+  string name = 3;  // 任务名字
+  string desc = 4;  // 任务描述
+  // TODO(wcq) 应该修改为 优先级越低的越先完成; 方便后期扩展
+  int32 priority = 5;  // 优先级(相同type下, 优先级越高的, 越先完成)
+  int64 start_tiem = 6;  // 任务开始时间; 0表示不启用
+  int64 end_time = 7;  // 任务结束时间; 0表示不启用
+  int32 reset_period = 8;  // 重置周期(天); 0表示不重置
+  int32 step_all = 9;  // 完成需要的总进度
+  //TODO(wcq) add 奖励
+};
+
+// 单条任务完成状况
+message TaskStatus {
+  int32 step_current = 1;  // 当前进度
+  int64 complete_time = 2;  // 完成时间. 精确到秒
+  TaskStatusType status = 3;  // 任务所处状态
+};
+
+// 请求任务列表返回
+message CmdQueryTask {
+  message Item {
+    TaskConfig config = 1;
+    TaskStatus status = 2;
+  };
+
+  repeated Item task_items = 1;
+};
+
+// 任务完成领奖
+message SubRewardTask {
+  int32 uid = 1;
+  int32 taskid = 2;
+};
+
+// 任务完成领奖返回
+message CmdRewardTask {
+  int32 taskid = 1;
+  int32 task_status = 2;
+};

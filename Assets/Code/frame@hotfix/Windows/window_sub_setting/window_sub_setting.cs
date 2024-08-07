@@ -117,12 +117,12 @@ namespace Qy
             Proto.SubHost sub = new Proto.SubHost();
             sub.Host = true;
 
-            GameApp.Instance().net.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubHost, sub);
+            NetworkManager.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubHost, sub);
         }
         //解散房间
         private void OnDismissRoom()
         {
-            GameApp.Instance().net.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskDismiss, null);
+            NetworkManager.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskDismiss, null);
         }
 
         //背景音乐
@@ -136,7 +136,7 @@ namespace Qy
         {
             Proto.SubHost sub = new Proto.SubHost();
             sub.Host = false;
-            GameApp.Instance().net.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubHost, sub);
+            NetworkManager.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubHost, sub);
         }
         #endregion
 

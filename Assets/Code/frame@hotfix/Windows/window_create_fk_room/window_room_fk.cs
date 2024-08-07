@@ -83,7 +83,7 @@ namespace Qy
             btn_create.onClick.AddListener(delegate
             {
                 Proto.SubCreateRoom sub = GetRoomRule();
-                GameApp.Instance().net.SendToSvr(Proto.MainCommand.KGame, Proto.SubCommandGame.KSubCreateRoom, sub);
+                NetworkManager.SendToSvr(Proto.MainCommand.KGame, Proto.SubCommandGame.KSubCreateRoom, sub);
             });
 
             btn_mj.onClick.AddListener(delegate
@@ -115,7 +115,7 @@ namespace Qy
             //请求房间规则
             Proto.SubQueryRoomRule sub = new Proto.SubQueryRoomRule();
             sub.Kindid = int.Parse(obj.name);
-            GameApp.Instance().net.SendToSvr(Proto.MainCommand.KGame, Proto.SubCommandGame.KSubQueryRoomRule, sub);
+            NetworkManager.SendToSvr(Proto.MainCommand.KGame, Proto.SubCommandGame.KSubQueryRoomRule, sub);
         }
 
         //点击麻将btn

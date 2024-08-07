@@ -150,7 +150,8 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
+  m_Children:
+  - {fileID: 4698844722522505831}
   m_Father: {fileID: 569484054}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -205,6 +206,84 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 105907036}
   m_CullTransparentMesh: 0
+--- !u!1 &431672728
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 431672729}
+  - component: {fileID: 431672731}
+  - component: {fileID: 431672730}
+  m_Layer: 0
+  m_Name: text_defaultName
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &431672729
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431672728}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 1979224305}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -9.9, y: -79.3}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &431672730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431672728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 14
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 0
+    m_AlignByGeometry: 0
+    m_RichText: 0
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "\u8FDE\u63A5\u4E2D1/3"
+--- !u!222 &431672731
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431672728}
+  m_CullTransparentMesh: 0
 --- !u!1 &569484050
 GameObject:
   m_ObjectHideFlags: 0
@@ -219,6 +298,7 @@ GameObject:
   - component: {fileID: 569484051}
   - component: {fileID: 569484056}
   - component: {fileID: 569484055}
+  - component: {fileID: 569484057}
   m_Layer: 5
   m_Name: UIRoot
   m_TagString: Untagged
@@ -332,270 +412,336 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0117e2d36e70d4421ad96756610a5255, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  appKey: 3276d3e413040
+  appSecret: 4280a3a6df667cfce37528dec03fd9c3
+  mobNetLater: 2
+  mobTwitterVer: 2
+  customAssociatedDomains: []
   devInfo:
-    fourSquare:
+    copy:
       Enable: 1
-      SortId: 20
-      ClientID: G0ZI20FM30SJAJTX2RIBGD05QV1NE2KVIM2SPXML2XUJNXEU
-      ClientSecret: 3XHQNSMMHIFBYOLWEPONNV4DOTCDBQH0AEMVGCBG0MZ32XNU
+      type: 21
+    yixinFavorites:
+      Enable: 1
+      type: 40
+      app_id: yxfddfe3934340436da964fd20885fe2a4
+      app_secret: 574471e102e1e5d2a
+      redirect_uri: http://www.mob.com
+    yixinSeries:
+      Enable: 1
+      type: 994
+      app_id: yxfddfe3934340436da964fd20885fe2a4
+      app_secret: 574471e102e1e5d2a
+      redirect_uri: http://www.mob.com
+    wechatSeries:
+      Enable: 1
+      type: 997
+      app_id: wx617c77c82218ea2c
+      app_secret: c7253e5289986cf4c4c74d1ccc185fb1
+      app_universalLink: https://70imc.share2dlink.com/
+    qqSeries:
+      Enable: 1
+      type: 998
+      app_id: 1110451818
+      app_key: OlbzvuSP3Hgj5yNS
+    kakaoSeries:
+      Enable: 1
+      type: 995
+      app_key: 9c17eb03317e0e627ec95a400f5785fb
+      rest_api_key: 802e551a5048c3172fc1dedaaf40fcf1
+      redirect_uri: http://www.mob.com/oauth
+    snapChat:
+      Enable: 1
+      type: 66
+      client_id: dc8e6068-0578-41b8-8392-4da009519725
       RedirectUrl: http://www.sharesdk.cn
+      redirect_uri: ssdkmoba0b0c0d0://mob
+    evernoteInternational:
+      Enable: 1
+      type: 996
+      consumer_key: 46131514-6903
+      consumer_secret: 08d7a6f3afcc888a
+      RedirectUrl: 0
+    apple:
+      Enable: 1
+    watermelonVideo:
+      Enable: 1
     sinaweibo:
       Enable: 1
-      SortId: 4
-      AppKey: 568898243
-      AppSecret: 38a4f8204cc784f81f9f0daaf31e02e3
-      RedirectUrl: http://www.sharesdk.cn
-      ShareByAppClient: 1
+      type: 1
+      app_key: 1556465402
+      app_secret: d40c0a5436156e2604a30851df6434bf
+      redirect_uri: https://www.mob.com/
+      app_universalLink: https://70imc.share2dlink.com/
     tencentweibo:
       Enable: 1
-      SortId: 3
-      AppKey: 801307650
-      AppSecret: ae36f4ee3946e1cbb98d6965b0b2ff5c
-      RedirectUri: http://www.sharesdk.cn
+      type: 2
+      app_key: 801307650
+      app_secret: ae36f4ee3946e1cbb98d6965b0b2ff5c
+      redirect_uri: http://www.sharesdk.cn
     facebook:
       Enable: 1
-      SortId: 8
-      ConsumerKey: 1412473428822331
-      ConsumerSecret: a42f4f3f867dc947b9ed6020c2e93558
-      RedirectUrl: https://www.baidu.com/
-      ShareByAppClient: true
+      type: 10
+      api_key: 1412473428822331
+      app_secret: a42f4f3f867dc947b9ed6020c2e93558
+      display_name: ShareSDK
     twitter:
       Enable: 1
-      SortId: 9
-      ConsumerKey: LRBM0H75rWrU9gNHvlEAA2aOy
-      ConsumerSecret: gbeWsZvA9ELJSdoBzJ5oLKX0TU09UOwrzdGfo9Tg7DjyGuMe8G
-      CallbackUrl: http://mob.com
+      type: 11
+      consumer_key: YUJMMTFOcE93MGI4Zi1aRTlHQnM6MTpjaQ
+      consumer_secret: ppuG1yR5Sb7PXn2IZAu-4nJwbhh1mLq3ieJXOkC5wOJpVxmWli
+      redirect_uri: https://www.mob.com
     email:
       Enable: 1
-      SortId: 12
+      type: 18
     shortMessage:
       Enable: 1
-      SortId: 13
+      type: 19
     douban:
       Enable: 1
-      SortId: 14
-      ApiKey: 02e2cbe5ca06de5908a863b15e149b0b
-      Secret: 9f1e7b4f71304f2f
-      RedirectUri: http://www.sharesdk.cn
+      type: 5
+      api_key: 02e2cbe5ca06de5908a863b15e149b0b
+      secret: 9f1e7b4f71304f2f
+      redirect_uri: http://www.sharesdk.cn
     renren:
       Enable: 1
-      SortId: 10
-      AppId: 226427
-      ApiKey: fc5b8aed373c4c27a05b712acba0f8c3
-      SecretKey: f29df781abdd4f49beca5a2194676ca4
+      type: 7
+      app_id: 226427
+      app_key: fc5b8aed373c4c27a05b712acba0f8c3
+      secret_key: f29df781abdd4f49beca5a2194676ca4
     googlePlus:
       Enable: 1
-      SortId: 19
-      ClientID: 236300675100-am5pm8km7md1memjevq8rl9pg5c4s4b8.apps.googleusercontent.com
-      RedirectUrl: http://localhost
-      ShareByAppClient: 0
-      OfficialVersion: default
+      type: 14
+      client_id: 232554794995-4m0c7j0f289fkq05ee0abkso4p9d904i.apps.googleusercontent.com
+      client_secret: 
+      redirect_uri: com.googleusercontent.apps.232554794995-4m0c7j0f289fkq05ee0abkso4p9d904i:/oauthredirect
     kaiXin:
       Enable: 1
-      SortId: 11
-      AppKey: 358443394194887cee81ff5890870c7c
-      AppSecret: da32179d859c016169f66d90b6db2a23
-      RedirectUri: http://www.sharesdk.cn
+      type: 8
+      api_key: 358443394194887cee81ff5890870c7c
+      secret_key: da32179d859c016169f66d90b6db2a23
+      redirect_uri: http://www.sharesdk.cn
     pocket:
       Enable: 1
-      SortId: 35
-      ConsumerKey: 32741-389c565043c49947ba7edf05
+      type: 26
+      consumer_key: 11496-de7c8c5eb25b2c9fcdc2b627
+      redirect_uri: pocketapp1234
     instagram:
       Enable: 1
-      SortId: 26
-      ClientId: ff68e3216b4f4f989121aa1c2962d058
-      ClientSecret: 1b2e82f110264869b3505c3fe34e31a1
-      RedirectUri: http://sharesdk.cn
+      type: 15
+      client_id: 1145188725813939
+      client_secret: 256191f3abb381a9d481f6f9bbaef179
+      redirect_uri: https://www.mob.com/
     linkedIn:
       Enable: 1
-      SortId: 18
-      ApiKey: ejo5ibkye3vo
-      SecretKey: cC7B2jpxITqPLZ5M
-      RedirectUrl: http://www.sharesdk.cn
+      type: 16
+      api_key: 75x5xdhllzno44
+      secret_key: uiS3nlE7XBGmTL3P
+      redirect_url: http://mob.com
     tumblr:
       Enable: 1
-      SortId: 23
-      OAuthConsumerKey: 2QUXqO9fcgGdtGG1FcvML6ZunIQzAEL8xY6hIaxdJnDti2DYwM
-      SecretKey: 3Rt0sPFj7u2g39mEVB3IBpOzKnM3JnTtxX2bao2JKk4VV1gtNo
-      CallbackUrl: http://www.sharesdk.cn
+      type: 17
+      consumer_key: 2QUXqO9fcgGdtGG1FcvML6ZunIQzAEL8xY6hIaxdJnDti2DYwM
+      consumer_secret: 3Rt0sPFj7u2g39mEVB3IBpOzKnM3JnTtxX2bao2JKk4VV1gtNo
+      callback_url: http://sharesdk.cn
     youDao:
       Enable: 1
-      SortId: 15
-      ConsumerKey: dcde25dca105bcc36884ed4534dab940
-      ConsumerSecret: d98217b4020e7f1874263795f44838fe
-      RedirectUri: http://www.sharesdk.cn
-      HostType: product
+      type: 27
+      consumer_key: 568898243
+      consumer_secret: d98217b4020e7f1874263795f44838fe
+      oauth_callback: http://www.sharesdk.cn
     flickr:
       Enable: 1
-      SortId: 22
-      ApiKey: 33d833ee6b6fca49943363282dd313dd
-      ApiSecret: 3a2c5b42a8fbb8bb
-      RedirectUri: http://www.sharesdk.cn
+      type: 34
+      api_key: cbed81d4a1bc7417693ab7865e354717
+      api_secret: 4c490343869091f2
     evernote:
       Enable: 1
-      SortId: 17
-      ConsumerKey: sharesdk-7807
-      ConsumerSecret: d05bf86993836004
-      ShareByAppClient: 0
+      type: 12
+      consumer_key: 46131514-6903
+      consumer_secret: 08d7a6f3afcc888a
+      isSandBox: 1
     whatsApp:
       Enable: 1
-      SortId: 33
+      type: 43
     line:
       Enable: 1
-      SortId: 30
-      ChannelID: 1477692153
-      ChannelSecret: f30c036370f2e04ade71c52eef73a9af
+      type: 42
+      channel_id: 1639219273
+      app_universalLink: https://70imc.share2dlink.com/line-auth
     dropbox:
       Enable: 1
-      SortId: 24
-      AppKey: 7janx53ilz11gbs
-      AppSecret: c1hpx5fz6tzkm32
+      type: 35
+      app_secret: w0nmp4os3ngo1ja
+      app_key: us514wslpfojbxc
+      oauth_callback: http://localhost
     vkontakte:
       Enable: 1
-      SortId: 25
-      ApplicationId: 3921561
+      type: 36
+      application_id: 5312801
+      secret_key: ZHG2wGymmNUCRLG2r6CY
     pinterest:
       Enable: 1
-      SortId: 21
-      ClientId: 1432928
+      type: 30
+      client_id: 5057854497590653616
     mingdao:
       Enable: 1
-      SortId: 29
-      AppKey: EEEE9578D1D431D3215D8C21BF5357E3
-      AppSecret: 5EDE59F37B3EFA8F65EEFB9976A4E933
-      RedirectUri: http://sharesdk.cn
+      type: 41
+      app_key: 97230F25CA5C
+      app_secret: A5DC29AF7C5A5851F28E903AE9EAC0
+      redirect_uri: http://mob.com
     kakaoTalk:
       Enable: 1
-      SortId: 31
-      AppKey: 48d3f524e4a636b08d81b3ceb50f1003
+      type: 44
+      app_key: 9c17eb03317e0e627ec95a400f5785fb
+      rest_api_key: 802e551a5048c3172fc1dedaaf40fcf1
+      redirect_uri: http://www.mob.com/oauth
     kakaoStory:
       Enable: 1
-      SortId: 32
-      AppKey: 48d3f524e4a636b08d81b3ceb50f1003
+      type: 45
+      app_key: 9c17eb03317e0e627ec95a400f5785fb
+      rest_api_key: 802e551a5048c3172fc1dedaaf40fcf1
+      redirect_uri: http://www.mob.com/oauth
     qq:
       Enable: 1
-      SortId: 2
-      AppId: 1110451818
-      AppKey: aed9b0303e3ed1e27bae87c33761161d
-      ShareByAppClient: 1
+      type: 24
+      app_id: 1110451818
+      app_key: OlbzvuSP3Hgj5yNS
     qzone:
       Enable: 1
-      SortId: 1
-      AppId: 1110451818
-      AppKey: ae36f4ee3946e1cbb98d6965b0b2ff5c
-      ShareByAppClient: 1
+      type: 6
+      app_id: 1110451818
+      app_key: OlbzvuSP3Hgj5yNS
     wechat:
       Enable: 1
-      SortId: 5
-      AppId: wx4868b35061f87885
-      AppSecret: 64020361b8ec4c99936c0e3999a9f249
-      UserName: gh_afb25ac019c9@app
-      Path: /page/API/pages/share/share
-      BypassApproval: 0
-      WithShareTicket: 1
-      MiniprogramType: 0
+      type: 22
+      app_id: wx617c77c82218ea2c
+      app_secret: c7253e5289986cf4c4c74d1ccc185fb1
+      app_universalLink: https://70imc.share2dlink.com/
     wechatMoments:
       Enable: 1
-      SortId: 6
-      AppId: wx4868b35061f87885
-      AppSecret: 64020361b8ec4c99936c0e3999a9f249
-      BypassApproval: 1
+      type: 23
+      app_id: wx617c77c82218ea2c
+      app_secret: c7253e5289986cf4c4c74d1ccc185fb1
+      app_universalLink: https://70imc.share2dlink.com/
     wechatFavorites:
       Enable: 1
-      SortId: 7
-      AppId: wx4868b35061f87885
-      AppSecret: 64020361b8ec4c99936c0e3999a9f249
+      type: 37
+      app_id: wx617c77c82218ea2c
+      app_secret: c7253e5289986cf4c4c74d1ccc185fb1
+      app_universalLink: https://70imc.share2dlink.com/
     yixin:
       Enable: 1
-      SortId: 27
-      AppId: yx0d9a9f9088ea44d78680f3274da1765f
-      BypassApproval: 1
+      type: 38
+      app_id: yxfddfe3934340436da964fd20885fe2a4
+      app_secret: 574471e102e1e5d2a
+      redirect_uri: http://www.mob.com
     yixinMoments:
       Enable: 1
-      SortId: 28
-      AppId: yx0d9a9f9088ea44d78680f3274da1765f
-      BypassApproval: 1
+      type: 39
+      app_id: yxfddfe3934340436da964fd20885fe2a4
+      app_secret: 574471e102e1e5d2a
+      redirect_uri: http://www.mob.com
     facebookMessenger:
       Enable: 1
-      SortId: 37
-      AppId: 107704292745179
+      type: 46
+      api_key: 1412473428822331
     aliSocial:
       Enable: 1
-      SortId: 50
-      AppId: 2015072400185895
+      type: 50
+      app_id: 2017062107540437
     instapaper:
       Enable: 1
-      SortId: 36
-      ConsumerKey: 4rDJORmcOcSAZL1YpqGHRI605xUvrLbOhkJ07yO0wWrYrc61FA
-      ConsumerSecret: GNr1GespOQbrm8nvd7rlUsyRQsIo3boIbMguAl9gfpdL0aKZWe
+      type: 25
+      consumer_key: 4rDJORmcOcSAZL1YpqGHRI605xUvrLbOhkJ07yO0wWrYrc61FA
+      consumer_secret: GNr1GespOQbrm8nvd7rlUsyRQsIo3boIbMguAl9gfpdL0aKZWe
     aliSocialMoments:
       Enable: 1
-      SortId: 51
-      AppId: 2015072400185895
+      type: 51
+      app_id: 2017062107540437
     dingTalk:
       Enable: 1
+      type: 52
+      shareApp_id: dingoabcwtuab76wy0kyzo
+      authApp_id: dingoax9s2mdekb7a6748n
+      authApp_Secret: dxx9KwP4BYN975umF6Mi2QW3jL7O3k3qHCSvcCbes5Y5R7mFF1ocd19p4NdzOKD4
+      authApp_RedirectUri: https://www.mob.com/sharesdk/dingding
     youtube:
       Enable: 1
-      SortId: 53
-      ClientID: 370141748022-bicrnsjfiije93bvdt63dh3728m4shas.apps.googleusercontent.com
-      AppSecret: AIzaSyAO06g-0TDpHcsXXO918a7QE3Zdct2bB5E
-      RedirectUrl: http://localhost
-      ShareByAppClient: true
+      type: 53
+      client_secret: AIzaSyDO66lmq1iQnPZT5ePqy265QylzaX2WCg8
+      client_id: 232554794995-4m0c7j0f289fkq05ee0abkso4p9d904i.apps.googleusercontent.com
+      redirect_uri: http://localhost
     meiPai:
       Enable: 1
-      SortId: 54
-      ClientID: 1089867596
-      ShareByAppClient: true
+      type: 54
+      app_key: 1089867596
     cmcc:
       Enable: 1
-      SortId: 55
-      AppKey: 2D464D8BFCE73A44B4F9DF95A2FDBE1C
-      AppId: 300011860247
+      type: 55
+      app_key: 610FC6F60177B9558C59B45C6FE47B9C
+      app_id: 300011936870
+      displayUI: 1
     reddit:
       Enable: 1
-      SortId: 56
-      AppKey: MExDxPuTCtFiRw
-      Id: 56
-      RedirectUrl: http://www.sharesdk.cn
+      type: 56
+      app_key: ObzXn50T7Cg0Xw
+      redirect_uri: https://www.mob.com/reddit_callback
     telegram:
       Enable: 1
-      SortId: 47
-      AppKey: 782826033
-      RedirectUrl: http://www.mob.com
+      type: 47
+      bot_token: 792340449:AAE9EZeQaXU9wq_r6X7Jalg8jITUEKYr9vw
+      bot_domain: https://www.mob.com
     eSurfing:
       Enable: 1
-      SortId: 57
-      AppKey: 8148612606
-      AppSecret: mCltrhUqwshFa86egDTs0491ibaAulKA
-      RedirectUrl: http://www.sharesdk.cn
+      type: 57
+      app_key: 8252014408
+      app_secret: bkqJOALOPc2i6V6R5mEjqLyuzrxF8rWD
+      app_name: "\u5929\u5929\u65E5\u8BB0"
     facebookAccount:
       Enable: 1
-      SortId: 58
-      AppKey: 579465512480462
-      AppSecret: 8a6383652dd9f23fb0994f03d350d0ca
-      RedirectUrl: http://www.sharesdk.cn
+      type: 58
+      app_id: 1412473428822331
+      client_token: c30c08723aa8c48fbd5e01d1c3103891
     wework:
       Enable: 1
-      SortId: 60
-      AppKey: wwa21eaecf93f0e3ba
-      AppSecret: dW7e27P7Hc8NiYdRxnbTeOLgfI1ugR72e
-      AgentId: 1000012
-      Schema: wwautha21eaecf93f0e3ba000012
+      type: 60
+      app_Key: wwa21eaecf93f0e3ba
+      app_secret: dW7e27P7Hc8NiYdRxnbTeOLgfI1ugR72e
+      agent_id: 1000012
+      schema: wwautha21eaecf93f0e3ba000012
     douyin:
       Enable: 1
-      SortId: 59
-      AppKey: aw9ivykfjvi4hpwo
-      AppSecret: 42b4caa6bda60bd49f05f06d0a4956e1
+      type: 59
+      app_key: awycvl19mldccyso
+      app_secret: 8793a4dfdc3636cbda0924a3cfbc8424
     oasis:
       Enable: 1
-      SortId: 64
-      AppKey: 568898243
-      AppSecret: 38a4f8204cc784f81f9f0daaf31e02e3
-      RedirectUrl: http://www.sharesdk.cn
+      type: 64
+      app_key: 568898243
     tiktok:
       Enable: 1
+      type: 70
+      app_key: aw3vqar8qg1oy91q
+      app_secret: 18cf1714c53e9f9c64aec484ca4f2e29
     kuaishou:
       Enable: 1
+      type: 68
+      app_id: ks705657770555308030
+      app_secret: RQ17enXUOioeoDMrwk3j2Q
+      app_universalLink: https://70imc.share2dlink.com/
+--- !u!114 &569484057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 569484050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f4f377b042a31d48bb9a615344fb2d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &617214992
 GameObject:
   m_ObjectHideFlags: 0
@@ -653,7 +799,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53901f56d09f96d4886992ff20f43b1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ConfigText: {fileID: 4900000, guid: a55d82760d9fb4651acad7902aa2742e, type: 3}
+  ConfigText: {fileID: 4900000, guid: 248178d2958c140ac90cacff68677121, type: 3}
 --- !u!114 &617214996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -854,7 +1000,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &872465304
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1072,6 +1218,80 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 955073294}
   m_CullTransparentMesh: 1
+--- !u!1 &978712535
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 978712536}
+  - component: {fileID: 978712538}
+  - component: {fileID: 978712537}
+  m_Layer: 0
+  m_Name: img_defaultName
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &978712536
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978712535}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 1979224305}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -14, y: 0}
+  m_SizeDelta: {x: 50, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &978712537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978712535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 7a3d5cb62beb9405da3ee9e0f7bb6fc9, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &978712538
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 978712535}
+  m_CullTransparentMesh: 0
 --- !u!1 &1060009204
 GameObject:
   m_ObjectHideFlags: 0
@@ -1314,3 +1534,385 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1979224304
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1979224305}
+  m_Layer: 5
+  m_Name: net
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1979224305
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979224304}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 978712536}
+  - {fileID: 431672729}
+  m_Father: {fileID: 4698844722522505831}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 295, y: 141}
+  m_SizeDelta: {x: 300, y: 300}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3345148336958099639
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844722522505824}
+  m_CullTransparentMesh: 0
+--- !u!1 &4698844722522505824
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4698844722522505831}
+  - component: {fileID: 3345148336958099639}
+  m_Layer: 5
+  m_Name: window_login
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4698844722522505831
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844722522505824}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 4698844723542562532}
+  - {fileID: 1979224305}
+  m_Father: {fileID: 105907037}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!224 &4698844723052369836
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844723052369837}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4698844723542562532}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &4698844723052369837
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4698844723052369836}
+  - component: {fileID: 4698844723052369841}
+  - component: {fileID: 4698844723052369842}
+  - component: {fileID: 4698844723052369843}
+  m_Layer: 5
+  m_Name: btn_wechat
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!222 &4698844723052369841
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844723052369837}
+  m_CullTransparentMesh: 0
+--- !u!114 &4698844723052369842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844723052369837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: fed9c676dc86347658f6802416015c79, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4698844723052369843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844723052369837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Highlighted
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 4698844723052369842}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!224 &4698844723542562532
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844723542562533}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 42.840633}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 4698844723052369836}
+  - {fileID: 4698844723649697417}
+  m_Father: {fileID: 4698844722522505831}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -2, y: 165}
+  m_SizeDelta: {x: -200, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &4698844723542562533
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4698844723542562532}
+  - component: {fileID: 4698844723542562539}
+  m_Layer: 5
+  m_Name: btn_group
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &4698844723542562539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844723542562533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 7
+  m_Spacing: 50
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+--- !u!114 &4698844723649697416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844723649697418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Highlighted
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 4698844723649697423}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!224 &4698844723649697417
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844723649697418}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4698844723542562532}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &4698844723649697418
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4698844723649697417}
+  - component: {fileID: 4698844723649697422}
+  - component: {fileID: 4698844723649697423}
+  - component: {fileID: 4698844723649697416}
+  m_Layer: 5
+  m_Name: btn_temp
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!222 &4698844723649697422
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844723649697418}
+  m_CullTransparentMesh: 0
+--- !u!114 &4698844723649697423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698844723649697418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 61c594ac2838c41129ee506f04d276a3, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1

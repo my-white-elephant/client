@@ -19,10 +19,10 @@
     "ClassType"        : "BDFramework.Configure.GameCipherConfigProcessor+Config"
   },
   {
-    "FileServerUrl" : "192.168.0.222",
+    "FileServerUrl" : "",
     "FileServerPort" : 0,
-    "GateServerIp"   : "987",
+    "GateServerIp"   : "127.0.0.1",
     "GeteServerPort" : 0,
-    "ClassType"      : "Game.Config.ServerConfigProcessor+Config"
+    "ClassType"      : "Qy.Config.ServerConfigProcessor+Config"
   }
 ]

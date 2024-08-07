@@ -52,7 +52,7 @@ namespace Qy
         {
             Proto.SubQueryGoldRooms sub = new Proto.SubQueryGoldRooms();
             sub.Kindid = kindid;
-            GameApp.Instance().net.SendToSvr(Proto.MainCommand.KGame, Proto.SubCommandGame.KSubQueryGoldRooms, sub);
+            NetworkManager.SendToSvr(Proto.MainCommand.KGame, Proto.SubCommandGame.KSubQueryGoldRooms, sub);
         }
 
         //初始化金币场信息
@@ -81,7 +81,7 @@ namespace Qy
                     Proto.SubJoinGoldRoom subData = new Proto.SubJoinGoldRoom();
                     subData.Kindid = Kindid;
                     subData.Level = Level;
-                    GameApp.Instance().net.SendToSvr(Proto.MainCommand.KGame, Proto.SubCommandGame.KSubJoinGoldRoom, subData);
+                    NetworkManager.SendToSvr(Proto.MainCommand.KGame, Proto.SubCommandGame.KSubJoinGoldRoom, subData);
                 });
             }
 

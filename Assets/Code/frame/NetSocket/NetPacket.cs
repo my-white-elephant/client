@@ -27,10 +27,10 @@ namespace Qy.Net
             Disconnected
 	    }
 
-        public UInt32 MainCmd { get; set; }
-        public UInt32 SubCmd { get; set; }
+        public Int32 MainCmd { get; set; }
+        public Int32 SubCmd { get; set; }
         public Int32 CheckCode { get; set; }
-        public UInt32 PacketSize { get; set;}
+        public Int32 PacketSize { get; set;}
         public byte[] Data { get; set; }
        
         public int DataSize                     //包的数据 大小

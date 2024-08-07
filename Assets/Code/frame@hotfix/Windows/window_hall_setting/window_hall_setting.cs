@@ -67,13 +67,13 @@ namespace Qy
             PlayerPrefs.SetInt(GlobalConst.Settings.AccountType, 0);
 
             //回到login场景
-            GameApp.Instance().SceneMgr.EnterLoginScreen();
+            SceneManager.EnterLoginScreen();
         }
 
         //退出登录
         private void OnClickQuit()
         {
-            GameApp.Instance().net.Reset();
+            NetworkManager.Reset();
 
             UnityEngine.Application.Quit();
         }

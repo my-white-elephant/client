@@ -23,6 +23,6 @@
     "FileServerPort" : 0,
     "GateServerIp"   : "",
     "GeteServerPort" : 0,
-    "ClassType"      : "Game.Config.ServerConfigProcessor+Config"
+    "ClassType"      : "Qy.Config.ServerConfigProcessor+Config"
   }
 ]

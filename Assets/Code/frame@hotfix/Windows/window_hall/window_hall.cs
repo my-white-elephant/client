@@ -70,62 +70,62 @@ namespace Qy
 
             btn_setting.onClick.AddListener(delegate
             {
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_Hall_Setting);
+                SceneManager.Open(WinEnum.Win_Hall_Setting);
             });
             btn_feedback.onClick.AddListener(delegate
             {
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_FeedBack);
+                SceneManager.Open(WinEnum.Win_FeedBack);
             });
             btn_activity.onClick.AddListener(delegate
             {
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_Activity);
+                SceneManager.Open(WinEnum.Win_Activity);
             });
 
             btn_chat_bg.onClick.AddListener(delegate
             {
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_Chat);
+                SceneManager.Open(WinEnum.Win_Chat);
             });
 
             btn_goldgame.onClick.AddListener(delegate
             {
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_GoldRoom);
+                SceneManager.Open(WinEnum.Win_GoldRoom);
             });
             btn_fkyue.onClick.AddListener(delegate
             {
                 GameApp.Instance().RoomManager.TableMode = (int)Proto.TableMode.KFkTable;
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_FKRoom);
+                SceneManager.Open(WinEnum.Win_FKRoom);
             });
             btn_match.onClick.AddListener(delegate
             {
                 GameApp.Instance().RoomManager.TableMode = Proto.TableMode.KMatchTable;
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_Match);
+                SceneManager.Open(WinEnum.Win_Match);
             });
 
             btn_standing.onClick.AddListener(delegate
             {
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_Standing);
+                SceneManager.Open(WinEnum.Win_Standing);
             });
             btn_shop.onClick.AddListener(delegate
             {
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_Shop);
+                SceneManager.Open(WinEnum.Win_Shop);
             });
             btn_share.onClick.AddListener(delegate
             {
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_Share);
+                SceneManager.Open(WinEnum.Win_Share);
             });
             btn_bag.onClick.AddListener(delegate
             {
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_Bag);
+                SceneManager.Open(WinEnum.Win_Bag);
             });
             btn_club.onClick.AddListener(delegate
             {
-            //GameApp.Instance().SceneMgr.Open(GWinEnum.GWin_Club);
-            GameApp.Instance().SceneMgr.Open(WinEnum.Win_Table_Record);
+            //SceneManager.Open(GWinEnum.GWin_Club);
+            SceneManager.Open(WinEnum.Win_Table_Record);
             });
 
             joinroom.onClick.AddListener(delegate
             {
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_JoinRoom);
+                SceneManager.Open(WinEnum.Win_JoinRoom);
             });
 
             /* 特效的处理

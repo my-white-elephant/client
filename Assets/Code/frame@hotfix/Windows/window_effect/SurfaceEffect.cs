@@ -11,7 +11,7 @@ namespace Qy
         //物品消耗
         static public void ShowEffect(byte source_chair, byte target_chair, UInt32 dwGoodsID)
         {
-            GameApp.Instance().SceneMgr.Open(WinEnum.Win_Effect);
+            SceneManager.Open(WinEnum.Win_Effect);
 
             if(window_effect._instance != null)
             {
@@ -32,7 +32,7 @@ namespace Qy
         //提示信息
         static public void ShowNotify(string notify)
         {
-            GameApp.Instance().SceneMgr.Open(WinEnum.Win_Effect);
+            SceneManager.Open(WinEnum.Win_Effect);
 
             if (window_effect._instance != null)
             {

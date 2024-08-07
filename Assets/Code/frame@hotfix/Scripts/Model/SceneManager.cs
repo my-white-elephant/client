@@ -12,11 +12,11 @@ namespace Qy
     //场景加载Manager
     //封装了BDFramework对应view视图 和 ui场景的处理
     //提供更高层次的抽象函数  进入登录场景 进入大厅, 进入子游戏
-    public class CSceneManager
+    public static class SceneManager
     {
         #region WinEnum UI接口
         //获取window实例对象
-        public IWindow GetIns(WinEnum GEnum)
+        public static IWindow GetIns(WinEnum GEnum)
         {
             //过滤无效
             if (GEnum.ToString().Contains("_Begin") || GEnum.ToString().Contains("_End"))
@@ -36,7 +36,7 @@ namespace Qy
         }
 
         //显示 当前场景中中的ui
-        public IWindow Open(WinEnum GEnum)
+        public static IWindow Open(WinEnum GEnum)
         {
             //过滤无效
             if (GEnum.ToString().Contains("_Begin") || GEnum.ToString().Contains("_End"))
@@ -68,7 +68,7 @@ namespace Qy
             return win;
         }
         //关闭
-        public void Close(WinEnum GEnum)
+        public static void Close(WinEnum GEnum)
         {
             //过滤无效
             if (GEnum.ToString().Contains("_Begin") || GEnum.ToString().Contains("_End"))
@@ -83,7 +83,7 @@ namespace Qy
         }
 
         //该场景 是否已开启
-        private bool IsOpen(WinEnum GEnum)
+        private static bool IsOpen(WinEnum GEnum)
         {
             //过滤无效
             if (GEnum.ToString().Contains("_Begin") || GEnum.ToString().Contains("_End"))
@@ -101,7 +101,7 @@ namespace Qy
             }
         }
         //是否已经加载
-        private bool IsLoad(WinEnum GEnum)
+        private static bool IsLoad(WinEnum GEnum)
         {
             //过滤无效
             if (GEnum.ToString().Contains("_Begin") || GEnum.ToString().Contains("_End"))
@@ -133,7 +133,7 @@ namespace Qy
             public msg_type msgType; //0 子游戏消息;  2 CmdAskScreen初始化场景信息
             public Packet packet;
         }
-        public void SendSubSceneMessage(Packet p, _submsg.msg_type msgType)
+        public static void SendSubSceneMessage(Packet p, _submsg.msg_type msgType)
         {
             //如果为false, 表示当前子游戏没有加载, 不用处理消息
             if (!IsOpen(m_current_sub_win))
@@ -155,7 +155,7 @@ namespace Qy
         {
             public Proto.UserInfo _player;
         }
-        public void SendSubSceneMessage(Proto.UserInfo _player)
+        public static void SendSubSceneMessage(Proto.UserInfo _player)
         {
             //如果为false, 表示当前子游戏没有加载, 不用处理消息
             if (!IsOpen(m_current_sub_win))
@@ -174,7 +174,7 @@ namespace Qy
         #endregion
 
         #region 进入登录界面
-        public void EnterLoginScreen()
+        public static void EnterLoginScreen()
         {
             if (EnterScreenView(ScreenViewEnum.Login))
             {
@@ -185,7 +185,7 @@ namespace Qy
 
         #region 进入大厅
         //进入大厅
-        public void EnterHallScreen()
+        public static void EnterHallScreen()
         {
             //进入大厅
             if (EnterScreenView(ScreenViewEnum.Hall))
@@ -193,13 +193,11 @@ namespace Qy
                 GameApp.Instance().AudioManager.Initialize();
             }
         }
-        #endregion
 
-        #region 进入子游戏场景
-        private WinEnum m_current_sub_win = WinEnum.Sub_Begin; //当前架子的子游戏WinEnum
+        private static WinEnum m_current_sub_win = WinEnum.Sub_Begin;
 
         //进入当前游戏服所在的子游戏场景
-        public void EnterSubScene(int kindid)
+        public static void EnterSubScene(int kindid)
         {
             //kindid校验, 防止服务器发送的kindid错误
             if (kindid <= 0)
@@ -219,13 +217,13 @@ namespace Qy
         }
 
         //进入特定kindid的子游戏场景 -- 不需要和服务器连接 -- 录像回放专用
-        public void EnterSubSceneReplay(int kindid, Action action)
+        public static void EnterSubSceneReplay(int kindid, Action action)
         {
             EnterSubGame(kindid, true, action);
         }
 
         //进入特定的子游戏场景 (1.判断热更; 2.进入子游戏)
-        private void EnterSubGame(int kindid, bool bRePlay, Action action)
+        private static void EnterSubGame(int kindid, bool bRePlay, Action action)
         {
             /*
              *  已知bug, 当热更服务器中, 不存在kindid对应当资源的时候, 会导致无法进行下一步EnterSubGame2
@@ -268,7 +266,7 @@ namespace Qy
                 });
 
         }
-        private void EnterSubGame2(int kindid, bool bRePlay, Action action)
+        private static void EnterSubGame2(int kindid, bool bRePlay, Action action)
         {
             //进入Game View
             EnterScreenView(ScreenViewEnum.Game);
@@ -295,7 +293,7 @@ namespace Qy
                 //加载子游戏需要的window
                 GameApp.Instance().RoomManager.load_common_windows_for_sub();
                 //请求配置信息
-                GameApp.Instance().net.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskRoomRule, null);
+                NetworkManager.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskRoomRule, null);
             }
             else
             {
@@ -308,19 +306,19 @@ namespace Qy
         #endregion
 
         #region 是否在子游戏场景中
-        public bool bInSubGameScene()
+        public static bool bInSubGameScene()
         {
             return IsOpen(m_current_sub_win);
         }
         //获取子游戏窗口
-        public IWindow GetSubSceneIns()
+        public static IWindow GetSubSceneIns()
         {
             return GetIns(m_current_sub_win);
         }
         #endregion
 
         #region 辅助函数 EnterScreenView
-        private bool EnterScreenView(ScreenViewEnum view)
+        private static bool EnterScreenView(ScreenViewEnum view)
         {
             //已经在当前view了 
             if (ScreenViewManager.Inst.MainLayer.GetScreenView(view.GetHashCode()).IsLoad)

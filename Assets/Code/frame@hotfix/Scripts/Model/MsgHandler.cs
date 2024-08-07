@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using System;
-using static Qy.CSceneManager;
 using Qy.Net;
+using static Qy.SceneManager;
 
 namespace Qy
 {
@@ -65,7 +65,7 @@ namespace Qy
                     PlayerPrefs.SetInt(GlobalConst.Settings.AccountType, 0);//不选择登录类型
 
                     //回到login场景
-                    GameApp.Instance().SceneMgr.EnterLoginScreen();
+                    SceneManager.EnterLoginScreen();
                     break;
                 }
                 */
@@ -114,7 +114,7 @@ namespace Qy
 
                     GameApp.Instance().PlayerManager.mytagUserInfo = cmdinfo;
 
-                    var ins = GameApp.Instance().SceneMgr.GetIns(WinEnum.Win_Hall) as AWindow;
+                    var ins = SceneManager.GetIns(WinEnum.Win_Hall) as AWindow;
                     if (ins != null)
                     {
                         ins.Open();
@@ -126,7 +126,7 @@ namespace Qy
                 /*
             case SubCMDLobby.CmdQueryDjRecords://查询某一用户大局战绩返回
                 {
-                    var ins = GameApp.Instance().SceneMgr.GetIns(WinEnum.Win_Table_Record) as window_table_record;
+                    var ins = SceneManager.GetIns(WinEnum.Win_Table_Record) as window_table_record;
                     if(ins != null)
                     {
                         StrCmdQueryDjRecords data = StrCmdQueryDjRecords.Parser.ParseFrom(packet.Data);
@@ -137,7 +137,7 @@ namespace Qy
                 }
             case SubCMDLobby.CmdQueryXjRecords://查询某一战绩的小局战绩返回
                 {
-                    var ins = GameApp.Instance().SceneMgr.GetIns(WinEnum.Win_Table_Record) as window_table_record;
+                    var ins = SceneManager.GetIns(WinEnum.Win_Table_Record) as window_table_record;
                     if(ins != null)
                     {
                         StrCmdQueryXjRecords data = StrCmdQueryXjRecords.Parser.ParseFrom(packet.Data);
@@ -154,10 +154,10 @@ namespace Qy
                     table_video data = table_video.Parser.ParseFrom(packet.Data);
 
                     //进入子游戏场景
-                    GameApp.Instance().SceneMgr.EnterSubSceneReplay(data.Kindid,
+                    SceneManager.EnterSubSceneReplay(data.Kindid,
                         ()=>
                         {
-                            var ins = GameApp.Instance().SceneMgr.GetIns(WinEnum.Win_Table_Video) as window_table_video;
+                            var ins = SceneManager.GetIns(WinEnum.Win_Table_Video) as window_table_video;
                             if (ins != null)
                             {
                                 ins.play(data);
@@ -192,7 +192,7 @@ namespace Qy
                     //结构体解析
                     Proto.FkRuleConfig cmd = Proto.FkRuleConfig.Parser.ParseFrom(packet.Data);
 
-                    var ins = GameApp.Instance().SceneMgr.GetIns(WinEnum.Win_FKRoom) as window_room_fk;
+                    var ins = SceneManager.GetIns(WinEnum.Win_FKRoom) as window_room_fk;
                     if (ins != null)
                     {
                         ins.InitRoomRule(cmd);
@@ -202,7 +202,7 @@ namespace Qy
                 }
                 case Proto.SubCommandGame.KCmdQueryGoldRooms://金币场信息返回
                 {
-                    var a = GameApp.Instance().SceneMgr.GetIns(WinEnum.Win_GoldRoom) as window_room_gold;
+                    var a = SceneManager.GetIns(WinEnum.Win_GoldRoom) as window_room_gold;
                     if (a != null)
                     {
                         Proto.CmdQueryGoldRooms data = Proto.CmdQueryGoldRooms.Parser.ParseFrom(packet.Data);
@@ -223,7 +223,7 @@ namespace Qy
 
             //非<进入子游戏>消息 && 没有在子游戏场景中 则不处理  -- 其他消息都需要在子游戏场景中
             if ((Proto.SubCommandRoom)packet.SubCmd != Proto.SubCommandRoom.KCmdEnterSubRoom &&
-                !GameApp.Instance().SceneMgr.bInSubGameScene())
+                !SceneManager.bInSubGameScene())
             {
                 return;
             }
@@ -233,7 +233,7 @@ namespace Qy
                 case Proto.SubCommandRoom.KCmdEnterSubRoom: //进入子游戏
                 {
                     var data = Proto.CmdEnterSubRoom.Parser.ParseFrom(packet.Data);
-                    GameApp.Instance().SceneMgr.EnterSubScene(data.Kindid);
+                    SceneManager.EnterSubScene(data.Kindid);
                     break;
                 }
                 case Proto.SubCommandRoom.KCmdPlayerTreasure://玩家财富变更
@@ -259,22 +259,22 @@ namespace Qy
                     GameApp.Instance().RoomManager.chair_count = Data.ChairCount;
 
                     //子游戏初始化
-                    GameApp.Instance().SceneMgr.SendSubSceneMessage(packet, _submsg.msg_type.room_info);
+                    SceneManager.SendSubSceneMessage(packet, _submsg.msg_type.room_info);
 
                     //请求用户信息
-                    GameApp.Instance().net.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskPlayerInfo, null);
+                    NetworkManager.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskPlayerInfo, null);
                     break;
                 }
                 case Proto.SubCommandRoom.KCmdAskUserInfo://用户状态
                 {
                     Proto.UserInfo userinfo = Proto.UserInfo.Parser.ParseFrom(packet.Data);
                     HandleUserInfo(userinfo);
-                    GameApp.Instance().net.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskScreen, null);
+                    NetworkManager.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskScreen, null);
                     break;
                 }
                 case Proto.SubCommandRoom.KCmdAskScreen:     //请求场景信息
                 {
-                    GameApp.Instance().SceneMgr.SendSubSceneMessage(packet, _submsg.msg_type.scene_info);
+                    SceneManager.SendSubSceneMessage(packet, _submsg.msg_type.scene_info);
                     break;
                 }
                 /*
@@ -290,7 +290,7 @@ namespace Qy
                 {
                     StrCmdBdVoteDissRoom cmd = StrCmdBdVoteDissRoom.Parser.ParseFrom(packet.Data);
 
-                    var ins = GameApp.Instance().SceneMgr.Open(WinEnum.Win_Sub_DissmissRoom) as window_sub_dismiss_room;
+                    var ins = SceneManager.Open(WinEnum.Win_Sub_DissmissRoom) as window_sub_dismiss_room;
                     if (ins != null)
                         ins.On_CMD_GR_FRAME_VOTE_DISMISS(cmd);
 
@@ -303,11 +303,11 @@ namespace Qy
                     //解散成功
                     if (cmd.Sucess)
                     {
-                        GameApp.Instance().SceneMgr.EnterHallScreen();
+                        SceneManager.EnterHallScreen();
                     }
                     else
                     {
-                        GameApp.Instance().SceneMgr.Close(WinEnum.Win_Sub_DissmissRoom);
+                        SceneManager.Close(WinEnum.Win_Sub_DissmissRoom);
                     }
 
                     break;
@@ -319,7 +319,7 @@ namespace Qy
         }
         public void HandleSubGame(Packet packet)
         {
-            GameApp.Instance().SceneMgr.SendSubSceneMessage(packet, _submsg.msg_type.msg);
+            SceneManager.SendSubSceneMessage(packet, _submsg.msg_type.msg);
         }
 
         /*
@@ -361,7 +361,7 @@ namespace Qy
                     SurfaceMessage.Message_dt("比赛开始");
 
                     //进入子游戏场景
-                    //GameApp.Instance().SceneMgr.EnterSubScene();
+                    //SceneManager.EnterSubScene();
                     break;
                 }
             case SubCommand.CMD_GC_MATCH_CANCEL: //比赛取消
@@ -438,7 +438,7 @@ namespace Qy
                 {
                     STR_CMD_LC_SERVICE_PURE_STANDING_LIST data = STR_CMD_LC_SERVICE_PURE_STANDING_LIST.Parser.ParseFrom(packet.Data);
 
-                    var ins = GameApp.Instance().SceneMgr.GetIns(WinEnum.GWin_Standing) as window_standing;
+                    var ins = SceneManager.GetIns(WinEnum.GWin_Standing) as window_standing;
                     if (ins != null)
                     {
                         for (int i = 0; i < data.Info.Count; i++)
@@ -452,7 +452,7 @@ namespace Qy
                 {
                     STR_CMD_LC_SERVICE_PURE_STANDING_FINISH cmdInfo = STR_CMD_LC_SERVICE_PURE_STANDING_FINISH.Parser.ParseFrom(packet.Data);
 
-                    var ins = GameApp.Instance().SceneMgr.GetIns(WinEnum.GWin_Standing) as window_standing;
+                    var ins = SceneManager.GetIns(WinEnum.GWin_Standing) as window_standing;
                     if (ins != null)
                         ins.OnSend_CMD_LC_SERVICE_NEW_HALL_STANDING_LIST_FINISH(cmdInfo);
 
@@ -473,7 +473,7 @@ namespace Qy
         #endregion
 
         #region 辅助函数
-        private void ErrorLog(bool bDataSucess, bool bEventSucess, UInt32 MainCmd, UInt32 SubCmd)
+        private void ErrorLog(bool bDataSucess, bool bEventSucess, int MainCmd, int SubCmd)
         {
             string DescribeMsg = "";
 
@@ -509,20 +509,20 @@ namespace Qy
                 {
                     //如果此时没在子游戏场景, 则进入子游戏场景
                     //如果已经在子游戏场景, 则走子游戏断线重连
-                    if (GameApp.Instance().SceneMgr.bInSubGameScene())
+                    if (SceneManager.bInSubGameScene())
                     {
                         //请求配置信息
-                        GameApp.Instance().net.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskRoomRule, null);
+                        NetworkManager.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskRoomRule, null);
                     }
                     else
                     {
-                        GameApp.Instance().SceneMgr.EnterSubScene((int)cmdData.OfflineKindid);
+                        SceneManager.EnterSubScene((int)cmdData.OfflineKindid);
                     }
                     return true;
                 }
 
                 //非断线重连情形 进入Hall场景
-                GameApp.Instance().SceneMgr.EnterHallScreen();
+                SceneManager.EnterHallScreen();
 
                 return true;
             }
@@ -532,7 +532,7 @@ namespace Qy
 
                 Debug.Log("账号登录 失败 err: " + cmdData.ErrorNo);
 
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_Login);
+                SceneManager.Open(WinEnum.Win_Login);
                 SurfaceMessage.Message("登录失败...");
                 return true;
             }
@@ -547,7 +547,7 @@ namespace Qy
             //如果是自己, 则更新window_sub_setting
             if (UserInfo.Base.Uid == GameApp.Instance().PlayerManager.FindMe().Base.Uid)
             {
-                var ins_setting = GameApp.Instance().SceneMgr.GetIns(WinEnum.Win_Sub_Setting) as window_sub_setting;
+                var ins_setting = SceneManager.GetIns(WinEnum.Win_Sub_Setting) as window_sub_setting;
                 if (ins_setting != null)
                     ins_setting.Handle(status_h);
             }

@@ -16,13 +16,13 @@ namespace Qy
             //一定要设置为true，否则当前是未加载状态
             this.IsLoad = true;
 
-            GameApp.Instance().SceneMgr.Open(WinEnum.Win_Login);
+            SceneManager.Open(WinEnum.Win_Login);
         }
 
         public void BeginExit()
         {
             this.IsLoad = false;
-            GameApp.Instance().SceneMgr.Close(WinEnum.Win_Login);
+            SceneManager.Close(WinEnum.Win_Login);
             BDebug.Log("离开screenview login", "green");
         }
 

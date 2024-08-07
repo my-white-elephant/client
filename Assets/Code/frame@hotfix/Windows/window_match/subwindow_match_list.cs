@@ -32,7 +32,7 @@ namespace Qy
             m_match_config_list.Clear();
 
             //请求match信息
-            GameApp.Instance().net.SendToSvr(Proto.MainCommand.KMatch, Proto.SubCommandMatch.KSubQueryMatchInfo, null);
+            NetworkManager.SendToSvr(Proto.MainCommand.KMatch, Proto.SubCommandMatch.KSubQueryMatchInfo, null);
 
             base.Init();
         }
@@ -92,12 +92,12 @@ namespace Qy
         {
             Proto.SubMatchActEnter sub = new Proto.SubMatchActEnter();
             sub.Matchid = int.Parse(item.Find("lb_matchid").GetComponent<Text>().text);
-            GameApp.Instance().net.SendToSvr(Proto.MainCommand.KMatch, Proto.SubCommandMatch.KCmdMatchActEnter, sub);
+            NetworkManager.SendToSvr(Proto.MainCommand.KMatch, Proto.SubCommandMatch.KCmdMatchActEnter, sub);
         }
         //比赛场取消报名
         private void On_SUB_CG_MATCH_UNAPPLY()
         {
-            GameApp.Instance().net.SendToSvr(Proto.MainCommand.KMatch, Proto.SubCommandMatch.KCmdMatchActCancel, null);
+            NetworkManager.SendToSvr(Proto.MainCommand.KMatch, Proto.SubCommandMatch.KCmdMatchActCancel, null);
         }
 
         //比赛场报名返回
@@ -161,7 +161,7 @@ namespace Qy
         {
             while (true)
             {
-                GameApp.Instance().net.SendToSvr(Proto.MainCommand.KMatch, Proto.SubCommandMatch.KSubQueryMatchInfo, null);
+                NetworkManager.SendToSvr(Proto.MainCommand.KMatch, Proto.SubCommandMatch.KSubQueryMatchInfo, null);
                 yield return new WaitForSeconds(5);
             }
         }

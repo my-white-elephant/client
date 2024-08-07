@@ -47,13 +47,13 @@ public class Launch : MonoBehaviour
     //将StreamAssert目录下的文件 移动至 Persist目录
     private void Streaming2Persist()
     {
-        BDebug.Log("hotfix step1: Streaming2Persist", "green");
+        BDebug.Log("hotfix step1: Streaming2Persist", Color.green);
 
         //先判断StreamingAsset下是否有热更资源.  如果没有, 直接执行HotFix
         var sa = ZString.Format("{0}/{1}", Application.streamingAssetsPath, BApplication.GetPlatformPath(Application.platform));
         if (!File.Exists(sa))
         {
-            BDebug.Log("not exist " + sa, "green");
+            BDebug.Log("not exist " + sa, Color.green);
             HotFix();
             return;
         }
@@ -96,7 +96,7 @@ public class Launch : MonoBehaviour
                         if (Directory.Exists(Application.streamingAssetsPath))
                         {
                             Directory.Delete(Application.streamingAssetsPath, true);
-                            BDebug.Log("del " + Application.streamingAssetsPath, "green");
+                            BDebug.Log("del " + Application.streamingAssetsPath, Color.green);
                         }
 
                         //Streaming2Persist() 完毕之后, 再调用HotFix
@@ -116,9 +116,17 @@ public class Launch : MonoBehaviour
     //将热更服务器目录下的文件 copy to  Persist目录
     private void HotFix()
     {
-        BDebug.Log("hotfix step2: HotFix from hotfix-server", "green");
+        BDebug.Log("hotfix step2: HotFix from hotfix-server", Color.green);
 
         var url = GetRemoteHotFixPath();
+        if (string.IsNullOrEmpty(url))
+        {
+            BDebug.Log("not exist " + url, Color.green);
+            BDLauncher.Inst.Launch();
+            Destroy(obj_loading_bar.gameObject);
+            return;
+        }
+
         float totalSize = -1;
         float curDoanloadSize = -1;
         BResources.StartAssetsVersionControl(UpdateMode.CompareWithRepair, url, "0", (curDownload, allDownloadList) =>
@@ -155,7 +163,7 @@ public class Launch : MonoBehaviour
                         //BDLauncher.Inst.Launch(this.GetType().Assembly.GetTypes(), GameLogicCLRBinding.Bind);
                         BDLauncher.Inst.Launch();
                         //
-                        Destroy(this.gameObject);
+                        Destroy(obj_loading_bar);
                         break;
                     }
                     case AssetsVersionController.RetStatus.Error:
@@ -215,10 +223,18 @@ public class Launch : MonoBehaviour
     }
 
     //获取远端 热更路径
-    public static string GetRemoteHotFixPath()
+    private static string GetRemoteHotFixPath()
     {
         var config = GameConfigManager.Inst.GetConfig<Qy.Config.ServerConfigProcessor.Config>();
-        return "http://" + config.FileServerUrl + ":" + config.FileServerPort;
+
+        if (string.IsNullOrEmpty(config.FileServerUrl))
+        {
+            return null;
+        }
+        else
+        {
+            return "http://" + config.FileServerUrl + ":" + config.FileServerPort;
+        }
     }
     #endregion
 }

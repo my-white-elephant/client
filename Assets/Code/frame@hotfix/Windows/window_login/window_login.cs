@@ -4,16 +4,12 @@ using UnityEngine.UI;
 
 namespace Qy
 {
-
     [UI((int)WinEnum.Win_Login, "0/Windows/window_login")]
     public class window_login : AWindow
     {
         //微信登录
         [TransformPath("btn_group/btn_wechat")]
         private Button btn_wechat;
-        //账号登录
-        [TransformPath("btn_group/btn_account")]
-        private Button btn_account;
         //游客登录
         [TransformPath("btn_group/btn_temp")]
         private Button btn_temp;
@@ -25,6 +21,8 @@ namespace Qy
 
         public override void Init()
         {
+            BDebug.Log("enter WinEnum.Win_Login", Color.green);
+
             /*
             //子窗口 脚本注册
             var trans = this.Transform.Find("ui_account_logon");
@@ -33,7 +31,6 @@ namespace Qy
             */
 
             btn_wechat.onClick.AddListener(Utility.AuthAndShare.Auth);
-            btn_account.onClick.AddListener(delegate () { Debug.Log("暂时不开放"); });
             btn_temp.onClick.AddListener(delegate ()
             {
 
@@ -46,7 +43,7 @@ namespace Qy
                 subData.MacAddress = Utility.MacAddress.GetMacAddress();
 
             //发送SUB信息
-            GameApp.Instance().net.SendToSvr(Proto.MainCommand.KLogin, Proto.SubCommandLogin.KSubVisitorLogin, subData);
+            NetworkManager.SendToSvr(Proto.MainCommand.KLogin, Proto.SubCommandLogin.KSubVisitorLogin, subData);
             });
         }
     }

@@ -49,10 +49,10 @@ namespace Qy.Net
             }
 
             var packet = NetPacketPool.PopPacket(Packet.enPacketType.Network);
-            packet.MainCmd =BitConverter.ToUInt16(data, 6);
-            packet.SubCmd = BitConverter.ToUInt16(data, 8);
-            packet.CheckCode = BitConverter.ToUInt16(data, 0);
-            packet.PacketSize = (uint)datasize + TCP_HEAD_SIZE;
+            packet.MainCmd =BitConverter.ToInt16(data, 6);
+            packet.SubCmd = BitConverter.ToInt16(data, 8);
+            packet.CheckCode = BitConverter.ToInt16(data, 0);
+            packet.PacketSize = (int)datasize + TCP_HEAD_SIZE;
 
             if (datasize > 0)
             {

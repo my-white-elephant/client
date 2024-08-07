@@ -7,7 +7,7 @@
         static public void Loading(string tips = null)
         {
             //加载
-            var ins = GameApp.Instance().SceneMgr.Open(WinEnum.Win_Loading) as window_loading;
+            var ins = SceneManager.Open(WinEnum.Win_Loading) as window_loading;
 
             //显示
             if (ins != null)
@@ -17,7 +17,7 @@
         //隐藏
         static public void Hide()
         {
-            GameApp.Instance().SceneMgr.Close(WinEnum.Win_Loading);
+            SceneManager.Close(WinEnum.Win_Loading);
         }
     }
 }

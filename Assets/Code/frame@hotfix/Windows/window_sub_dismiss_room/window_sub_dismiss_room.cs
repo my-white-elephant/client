@@ -59,7 +59,7 @@ namespace Qy
         {
             StrSubVoteDissRoom disRoom = new StrSubVoteDissRoom();
             disRoom.CbAgree = 1;
-            GameApp.Instance().net.SendToSvr( MainCMD.Room, SubCMDRoom.SubVoteDissRoom, disRoom);
+            NetworkManager.SendToSvr( MainCMD.Room, SubCMDRoom.SubVoteDissRoom, disRoom);
 
             btn_Sure.gameObject.SetActive(false);
             btn_Cancel.gameObject.SetActive(false);
@@ -70,7 +70,7 @@ namespace Qy
         {
             StrSubVoteDissRoom disRoom = new StrSubVoteDissRoom();
             disRoom.CbAgree = 0;
-            GameApp.Instance().net.SendToSvr( MainCMD.Room, SubCMDRoom.SubVoteDissRoom, disRoom);
+            NetworkManager.SendToSvr( MainCMD.Room, SubCMDRoom.SubVoteDissRoom, disRoom);
 
             btn_Sure.gameObject.SetActive(false);
             btn_Cancel.gameObject.SetActive(false);

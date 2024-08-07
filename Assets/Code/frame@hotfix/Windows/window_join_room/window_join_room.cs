@@ -213,7 +213,7 @@ namespace Qy
                 //加入房间
                 StrSubJoinFkRoom sub = new StrSubJoinFkRoom();
                 sub.Tableid = UInt32.Parse(strRoomID);
-                GameApp.Instance().net.SendToSvr(MainCMD.Game, SubCMDGame.SubJoinFkRoom, sub);
+                NetworkManager.SendToSvr(MainCMD.Game, SubCMDGame.SubJoinFkRoom, sub);
             }
         }
         */

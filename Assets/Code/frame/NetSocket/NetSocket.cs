@@ -19,7 +19,7 @@ namespace Qy.Net
     //扩展的socket类 -- 单个socket
     public class Connection : NetSocket
     {
-        public Dictionary<uint, Action<Packet>> Handlers = new Dictionary<uint, Action<Packet>>();
+        public Dictionary<int, Action<Packet>> Handlers = new Dictionary<int, Action<Packet>>();
 
         public int Status = StatusEnum.No;
 
@@ -27,7 +27,7 @@ namespace Qy.Net
         public bool Reconnecting = false;
 
 
-        public void RegisterHandler(uint cmd, Action<Packet> handler)
+        public void RegisterHandler(int cmd, Action<Packet> handler)
         {
             Handlers.Add(cmd, handler);
         }
@@ -121,7 +121,7 @@ namespace Qy.Net
         //关闭连接
         public virtual void Close()
         {
-            Debug.Log("Close Socket. IP:" + ServerHost + " Port:" + ServerPort);
+            Debug.Log("[Net] Close Socket. IP:" + ServerHost + " Port:" + ServerPort);
 
             _sendList.Clear();
             _recvBufferSize = 0;
@@ -156,7 +156,7 @@ namespace Qy.Net
         private void PushInternalMsg(Packet.enInternalMsgType type)
         {
             var packet = NetPacketPool.PopPacket(Packet.enPacketType.Internal);
-            packet.MainCmd = (uint)type;
+            packet.MainCmd = (int)type;
 
             lock (((ICollection)_packetlist).SyncRoot)
             {
@@ -206,7 +206,7 @@ namespace Qy.Net
         //异步连接
         private void AsyncConnect (IPAddress host, uint port)
         {
-            Debug.Log("connect to [ip:" + host + "] [port:" + port + "]");
+            Debug.Log("[Net] Connect to [ip:" + host + "] [port:" + port + "]");
 
             try
             {
@@ -267,7 +267,7 @@ namespace Qy.Net
                 }
             } catch (Exception _e) {
                 Close();
-                Debug.Log ("connect callback failed; catch: " + _e.Message);
+                Debug.Log ("[Net] Connect failed; catch: " + _e.Message);
             }
         }
 
@@ -348,7 +348,7 @@ namespace Qy.Net
 
         #region 网络消息发送
         //发送消息
-        public virtual void SendData(UInt32 mainCmd, UInt32 subCmd, byte[] dataBuffer)
+        public virtual void SendData(Int32 mainCmd, Int32 subCmd, byte[] dataBuffer)
         {
             if (clientSocket == null || clientSocket.Connected == false)
             {
@@ -363,7 +363,7 @@ namespace Qy.Net
         }
 
         //发送消息
-        public virtual void SendData(UInt32 mainCmd, UInt32 subCmd, int handleCode, byte[] dataBuffer)
+        public virtual void SendData(Int32 mainCmd, Int32 subCmd, int handleCode, byte[] dataBuffer)
         {
             if (clientSocket == null || clientSocket.Connected == false)
             {

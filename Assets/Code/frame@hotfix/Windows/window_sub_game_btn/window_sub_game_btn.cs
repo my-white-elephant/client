@@ -60,13 +60,13 @@ namespace Qy
 		//返回大厅
 		private void OnClickBackDT()
 		{
-			GameApp.Instance().net.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskDismiss, null);
+			NetworkManager.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubAskDismiss, null);
 		}
 
 		//返回大厅 -- 房卡场使用
 		private void OnClickBackDT_FK()
 		{
-			GameApp.Instance().SceneMgr.EnterHallScreen();
+			SceneManager.EnterHallScreen();
 		}
 
 		//继续游戏
@@ -75,7 +75,7 @@ namespace Qy
 			//STR_SUB_CG_USER_JOIN_GOLD_HALL_ROOM subData = new STR_SUB_CG_USER_JOIN_GOLD_HALL_ROOM();
 			//subData.ByType = GameApp.Instance().RoomManager.comRule.GameRoomLevel;
 
-			//GameApp.Instance().net.SendToSvr( MainCMD.Game, SubCMDGame.SubJoinGoldRoom, subData);
+			//NetworkManager.SendToSvr( MainCMD.Game, SubCMDGame.SubJoinGoldRoom, subData);
 
 			//for (int i = 0; i < btnCtrlList.Count; i++)
 			//{
@@ -92,7 +92,7 @@ namespace Qy
 			if (ts.TotalSeconds > 3)
 			{
 				LastClickTime = DateTime.UtcNow;
-				GameApp.Instance().net.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubChangeGoldTable, null);
+				NetworkManager.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubChangeGoldTable, null);
 			}
 			else
 			{
@@ -115,7 +115,7 @@ namespace Qy
 		{
 			Proto.SubReady sub = new Proto.SubReady();
 			sub.Ready = true;
-			GameApp.Instance().net.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubReady, sub);
+			NetworkManager.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubReady, sub);
 		}
 
 		//取消准备
@@ -123,7 +123,7 @@ namespace Qy
 		{
 			Proto.SubReady sub = new Proto.SubReady();
 			sub.Ready = false;
-			GameApp.Instance().net.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubReady, sub);
+			NetworkManager.SendToSvr(Proto.MainCommand.KRoom, Proto.SubCommandRoom.KSubReady, sub);
 		}
 		#endregion
 

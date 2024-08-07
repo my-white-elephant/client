@@ -17,7 +17,7 @@ namespace Qy
             this.IsLoad = true;
 
             //加载窗口
-            GameApp.Instance().SceneMgr.Open(WinEnum.Win_Hall);
+            SceneManager.Open(WinEnum.Win_Hall);
         }
 
         public void BeginExit()
@@ -26,7 +26,7 @@ namespace Qy
 
             for (var i = WinEnum.Win_Login_View_End; i < WinEnum.Win_Hall_View_End; i++)
             {
-                GameApp.Instance().SceneMgr.Close(i);
+                SceneManager.Close(i);
             }
 
             BDebug.Log("离开screenview hall", "green");

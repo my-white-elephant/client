@@ -260,7 +260,7 @@ namespace Qy.Utility
                     register.StrHeadUrl = headimgurl;
                     register.SzMachineID = SystemInfo.deviceUniqueIdentifier; //获取机器唯一标识
 
-                    GameApp.Instance().net.SendToSvr(MainCMD.Logon, SubCMDLogon.SubLoginPlatform, register);
+                    NetworkManager.SendToSvr(MainCMD.Logon, SubCMDLogon.SubLoginPlatform, register);
                     */
                 }
             }

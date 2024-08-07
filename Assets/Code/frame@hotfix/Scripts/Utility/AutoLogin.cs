@@ -15,7 +15,7 @@ namespace Qy.Utility
         {
             if (PlayerPrefs.GetInt(GlobalConst.Settings.AccountType) == 0)
             {
-                GameApp.Instance().SceneMgr.Open(WinEnum.Win_Login);
+                SceneManager.Open(WinEnum.Win_Login);
                 return;
             }
             else if (PlayerPrefs.GetInt(GlobalConst.Settings.AccountType) == 1)//账号登录
@@ -29,7 +29,7 @@ namespace Qy.Utility
                 }
                 else
                 {
-                    GameApp.Instance().SceneMgr.Open(WinEnum.Win_Login);
+                    SceneManager.Open(WinEnum.Win_Login);
                 }
             }
             else if (PlayerPrefs.GetInt(GlobalConst.Settings.AccountType) == 2) //游客登录
@@ -42,11 +42,11 @@ namespace Qy.Utility
                     //消息发送
                     Proto.SubVisitorLogin subData = new Proto.SubVisitorLogin();
                     subData.MacAddress = account;
-                    GameApp.Instance().net.SendToSvr(Proto.MainCommand.KLogin, Proto.SubCommandLogin.KSubVisitorLogin, subData);
+                    NetworkManager.SendToSvr(Proto.MainCommand.KLogin, Proto.SubCommandLogin.KSubVisitorLogin, subData);
                 }
                 else
                 {
-                    GameApp.Instance().SceneMgr.Open(WinEnum.Win_Login);
+                    SceneManager.Open(WinEnum.Win_Login);
                 }
             }
             else if (PlayerPrefs.GetInt(GlobalConst.Settings.AccountType) == 3) //微信登录
@@ -65,7 +65,7 @@ namespace Qy.Utility
             subData.DwProxyID = GameApp.Instance().PlayerManager.ProxyID;
 
             //发送SUB信息
-            GameApp.Instance().net.SendToSvr(MainCMD.Logon, SubCMDLogon.SubLoginAccount, subData);
+            NetworkManager.SendToSvr(MainCMD.Logon, SubCMDLogon.SubLoginAccount, subData);
             */
         }
     }

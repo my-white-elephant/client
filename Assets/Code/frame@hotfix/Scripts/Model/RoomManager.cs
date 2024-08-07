@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using static Qy.CSceneManager;
 
 namespace Qy
 {
@@ -34,7 +33,7 @@ namespace Qy
         #region 对外接口 -- 加载通用ui for 子游戏
         public void load_common_windows_for_sub()
         {
-            var sub_window = GameApp.Instance().SceneMgr.GetSubSceneIns() as ISubHandle;
+            var sub_window = SceneManager.GetSubSceneIns() as ISubHandle;
             if (sub_window == null)
             {
                 Debug.LogError("load_common_windows_for_sub fail. get sub_window fail");
@@ -42,17 +41,17 @@ namespace Qy
             }
 
             //加载 设置面板
-            GameApp.Instance().SceneMgr.Open(WinEnum.Win_Sub_Setting);
+            SceneManager.Open(WinEnum.Win_Sub_Setting);
 
             //加载 sub_game_btn
-            if (sub_window.b_use_frame_window_sub_game_btn()) GameApp.Instance().SceneMgr.Open(WinEnum.Win_Sub_GameBtn);
+            if (sub_window.b_use_frame_window_sub_game_btn()) SceneManager.Open(WinEnum.Win_Sub_GameBtn);
         }
         #endregion
 
         #region 对外接口 -- 玩家信息
         public void HandleUser(Proto.UserInfo user)
         {
-            var sub_window = GameApp.Instance().SceneMgr.GetSubSceneIns() as ISubHandle;
+            var sub_window = SceneManager.GetSubSceneIns() as ISubHandle;
             if (sub_window == null)
             {
                 Debug.LogError("HandleUser fail. get sub_window fail");
@@ -66,7 +65,7 @@ namespace Qy
             {
                 mySChairID = user.Room.Chairid;
 
-                var ins_btns = GameApp.Instance().SceneMgr.GetIns(WinEnum.Win_Sub_GameBtn) as window_sub_game_btn;
+                var ins_btns = SceneManager.GetIns(WinEnum.Win_Sub_GameBtn) as window_sub_game_btn;
                 if (sub_window.b_use_frame_window_sub_game_btn())
                 {
                     if (ins_btns == null)
@@ -81,7 +80,7 @@ namespace Qy
             }
 
             //通知子游戏
-            GameApp.Instance().SceneMgr.SendSubSceneMessage(user);
+            SceneManager.SendSubSceneMessage(user);
         }
         #endregion
 
@@ -90,7 +89,7 @@ namespace Qy
         public void HandleTableStatus(int status, Proto.TableMode table_mode)
         {
             //更新 window_sub_game_btn
-            var sub_window = GameApp.Instance().SceneMgr.GetSubSceneIns() as ISubHandle;
+            var sub_window = SceneManager.GetSubSceneIns() as ISubHandle;
             if (sub_window == null)
             {
                 Debug.LogError("HandleTableStatus fail. get sub_window fail");
@@ -104,7 +103,7 @@ namespace Qy
             else
             {
                 BDebug.Log("HandleTableStatus frame");
-                var ins_btns = GameApp.Instance().SceneMgr.GetIns(WinEnum.Win_Sub_GameBtn) as window_sub_game_btn;
+                var ins_btns = SceneManager.GetIns(WinEnum.Win_Sub_GameBtn) as window_sub_game_btn;
                 if (ins_btns == null)
                 {
                     Debug.LogError("window_sub_game_btn is null");

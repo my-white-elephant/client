@@ -29,11 +29,13 @@ namespace Qy
             base.Close();
         }
 
+        int p;
         public void ShowLoading(string tips)
         {
             m_bshow = true;
             text.text = tips;
-            IEnumeratorTool.StartCoroutine(text_rotate(tips));
+            IEnumeratorTool.StopCoroutine(p);
+            p = IEnumeratorTool.StartCoroutine(text_rotate(tips));
 
             IEnumeratorTool.StartCoroutine(quan_rotate());
         }

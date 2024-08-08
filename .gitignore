@@ -26,3 +26,4 @@ DevOps/PublishPackages/
 */.DS_Store
 Assets/AssetGraph/Cache
 Assets/AssetGraph/Cache.meta
+*/*/*/*/*/.DS_Store
